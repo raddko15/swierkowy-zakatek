@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Świerkowy Zakątek – domy z ogrodem w Tarnowie</title>
+  <meta name="description" content="Świerkowy Zakątek – 26 domów z prywatnym ogrodem w zielonej części Tarnowa. Wybierz dom na interaktywnej mapie, porównaj rzuty i ceny.">
+  <meta name="theme-color" content="#1f3329">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231f3329'/%3E%3Cpath d='M20 5l6.5 8.5h-3.2l6 8h-3.8l7 9.5H7.5l7-9.5h-3.8l6-8h-3.2z' fill='%23d69b3c'/%3E%3Crect x='18.2' y='31' width='3.6' height='5' rx='1' fill='%23d69b3c'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="assets/img/hero.webp" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<a class="skip-link" href="#main">Przejdź do treści</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="spruce" viewBox="0 0 40 40"><path d="M20 3l7 9.2h-3.4l6.4 8.6h-4l7.4 10.2H6.6L14 20.8h-4l6.4-8.6H13z" fill="currentColor"/><rect x="18.1" y="31" width="3.8" height="6" rx="1" fill="currentColor"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+
+<!-- ============ HEADER ============ -->
+<header class="header is-top" id="header">
+  <div class="header__inner">
+    <a href="#top" class="logo" aria-label="Świerkowy Zakątek – strona główna">
+      <svg class="logo__mark"><use href="#spruce"/></svg>
+      <span class="logo__text"><b>Świerkowy</b> Zakątek</span>
+    </a>
+    <nav class="header__nav" aria-label="Główna nawigacja">
+      <a href="#o-osiedlu">Osiedle</a>
+      <a href="#domy">Domy</a>
+      <a href="#rzuty">Rzuty</a>
+      <a href="#lokalizacja">Okolica</a>
+      <a href="#budowa">Budowa</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="header__actions">
+      <a href="tel:+48146000000" class="header__phone"><svg><use href="#i-phone"/></svg><span>14 600 00 00</span></a>
+      <a href="#kontakt" class="btn btn--accent btn--sm">Umów prezentację</a>
+      <button class="header__burger" aria-label="Otwórz menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="menu" id="menu" hidden>
+  <nav aria-label="Menu mobilne">
+    <a href="#o-osiedlu"><i>01</i>Osiedle</a>
+    <a href="#domy"><i>02</i>Domy</a>
+    <a href="#rzuty"><i>03</i>Rzuty</a>
+    <a href="#lokalizacja"><i>04</i>Okolica</a>
+    <a href="#budowa"><i>05</i>Budowa</a>
+    <a href="#faq"><i>06</i>FAQ</a>
+    <a href="#kontakt"><i>07</i>Kontakt</a>
+  </nav>
+  <div class="menu__foot">
+    <a href="tel:+48146000000">+48 14 600 00 00</a>
+    <a href="mailto:sprzedaz@swierkowyzakatek.pl">sprzedaz@swierkowyzakatek.pl</a>
+  </div>
+</div>
+
+<!-- mobile sticky CTA -->
+<div class="dock" data-dock>
+  <a href="tel:+48146000000" class="dock__btn"><svg><use href="#i-phone"/></svg>Zadzwoń</a>
+  <a href="#domy" class="dock__btn dock__btn--accent">Wybierz dom</a>
+</div>
+
+<main id="main">
+
+<!-- ============ HERO ============ -->
+<section class="hero" id="top" aria-label="Sekcja główna">
+  <div class="hero__media"><img src="assets/img/hero.webp" alt="Wizualizacja domów w zabudowie bliźniaczej o zmierzchu" fetchpriority="high"></div>
+  <div class="hero__shade"></div>
+  <div class="container hero__content">
+    <p class="badge-live reveal"><i></i><span data-free-count>12</span> domów czeka na właścicieli</p>
+    <h1 class="reveal">Własny dom.<br>Własny ogród.<br><em>Własne tempo.</em></h1>
+    <p class="hero__lead reveal">Kameralne osiedle 26 domów w Tarnowie-Klikowej. Z dala od zgiełku, blisko szkoły, sklepów i centrum.</p>
+    <div class="hero__ctas reveal">
+      <a href="#domy" class="btn btn--accent">Wybierz dom na mapie <i class="arrow"></i></a>
+      <a href="#rzuty" class="btn btn--ghost-light">Porównaj rzuty</a>
+    </div>
+  </div>
+  <div class="container">
+    <ul class="hero__strip reveal" aria-label="Najważniejsze informacje">
+      <li><b>26</b><span>domów w I etapie</span></li>
+      <li><b>86–112 m²</b><span>powierzchni użytkowej</span></li>
+      <li><b>od 589 tys. zł</b><span>z dwoma miejscami postojowymi</span></li>
+      <li><b>IV kw. 2027</b><span>przekazanie kluczy</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ O OSIEDLU ============ -->
+<section class="intro section" id="o-osiedlu" aria-label="O osiedlu">
+  <div class="container intro__grid">
+    <div class="intro__text">
+      <p class="eyebrow reveal">O osiedlu</p>
+      <h2 class="h2 reveal">Mały zakątek.<br>Dużo przestrzeni.</h2>
+      <p class="intro__lead reveal">Świerkowy Zakątek to dwa rzędy domów otoczone zielenią, zaprojektowane tak, by mieszkało się w nich wygodnie przez lata – bez wspólnych klatek i sąsiadów nad głową.</p>
+      <ul class="ticks reveal">
+        <li><svg><use href="#i-check"/></svg>Osobne wejście, taras i ogród przy każdym domu</li>
+        <li><svg><use href="#i-check"/></svg>Trzy sypialnie na poddaszu i salon z wyjściem do ogrodu</li>
+        <li><svg><use href="#i-check"/></svg>Działka na własność – bez wspólnoty i czynszu</li>
+      </ul>
+      <a href="#domy" class="btn btn--dark reveal">Sprawdź wolne domy <i class="arrow"></i></a>
+    </div>
+    <div class="intro__media reveal">
+      <img class="intro__big" src="assets/img/ext-1.webp" alt="Dom w zabudowie bliźniaczej od frontu" loading="lazy">
+      <img class="intro__small" src="assets/img/int-2.webp" alt="Salon z wyjściem na taras" loading="lazy">
+      <div class="seal" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#circ">ŚWIERKOWY ZAKĄTEK · TARNÓW · 2027 ·</textPath></text></svg>
+        <svg class="seal__tree"><use href="#spruce"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="pillars">
+      <article class="pillar reveal">
+        <span class="pillar__no">01</span>
+        <h3>Ogród od pierwszego dnia</h3>
+        <p>Trawnik, żywopłot i taras z płyt gotowe przy odbiorze. Od 96 do 386 m² prywatnej zieleni.</p>
+      </article>
+      <article class="pillar reveal">
+        <span class="pillar__no">02</span>
+        <h3>Rachunki pod kontrolą</h3>
+        <p>Pompa ciepła, rekuperacja i fotowoltaika 4 kWp w cenie. Dom w klasie energetycznej A.</p>
+      </article>
+      <article class="pillar reveal">
+        <span class="pillar__no">03</span>
+        <h3>Umowa bez niespodzianek</h3>
+        <p>Stała cena, rachunek powierniczy i comiesięczne relacje z placu budowy.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BENTO ============ -->
+<section class="reasons section section--dark" aria-label="Dobre powody, by tu zamieszkać">
+  <div class="container">
+    <div class="reasons__head">
+      <h2 class="h2 reveal">Dobre powody,<br>by tu zamieszkać</h2>
+      <p class="reveal">Codzienność bez korków i bez kompromisów – wszystko, czego potrzebuje rodzina, jest w zasięgu spaceru albo kilku minut jazdy.</p>
+    </div>
+    <div class="bento">
+      <figure class="tile tile--img tile--xl reveal">
+        <img src="assets/img/ext-2.webp" alt="Taras od strony ogrodu" loading="lazy">
+        <figcaption>Taras od południa<br>w każdym domu</figcaption>
+      </figure>
+      <div class="tile tile--accent reveal"><b data-count-to="10">10</b><span class="tile__unit">min</span><p>do Rynku w Tarnowie</p></div>
+      <div class="tile tile--sage reveal"><b data-count-to="2">2</b><span class="tile__unit">auta</span><p>parkujesz tuż przed drzwiami</p></div>
+      <figure class="tile tile--img reveal">
+        <img src="assets/img/int-5.webp" alt="Kuchnia otwarta na salon" loading="lazy">
+        <figcaption>Kuchnia otwarta na salon</figcaption>
+      </figure>
+      <div class="tile tile--line reveal">
+        <svg class="tile__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg>
+        <p><strong>Pompa ciepła i fotowoltaika</strong>Niższe rachunki od pierwszej zimy.</p>
+      </div>
+      <div class="tile tile--light reveal"><b data-count-to="0">0</b><span class="tile__unit">zł</span><p>czynszu – bez wspólnoty i administracji</p></div>
+      <figure class="tile tile--img tile--wide reveal">
+        <img src="assets/img/ext-4.webp" alt="Szereg domów z zielenią" loading="lazy">
+        <figcaption>Plac zabaw i wspólna zieleń</figcaption>
+      </figure>
+      <div class="tile tile--sage reveal"><b data-count-to="450">450</b><span class="tile__unit">m</span><p>do przedszkola</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DOMY / MAPA ============ -->
+<section class="homes" id="domy" aria-label="Wybór domu na mapie osiedla">
+  <div class="container homes__head">
+    <div>
+      <p class="eyebrow reveal">Interaktywna mapa</p>
+      <h2 class="h2 reveal">Wybierz swój dom</h2>
+    </div>
+    <div class="homes__aside reveal">
+      <p>Najedź na dom na wizualizacji lub na liście obok – podświetlimy go i pokażemy metraż, ogród i cenę. Kliknięcie otwiera kartę domu z rzutami.</p>
+      <ul class="legend">
+        <li><i class="dot dot--available"></i>Dostępny</li>
+        <li><i class="dot dot--reserved"></i>Rezerwacja</li>
+        <li><i class="dot dot--sold"></i>Sprzedany</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="homes__stage">
+  <div class="map" data-map>
+    <label class="map__toggle"><input type="checkbox" data-show-all><span class="switch" aria-hidden="true"></span>Pokaż statusy</label>
+    <div class="map__scroll">
+      <svg class="map__svg" viewBox="0 0 1920 1080" role="img" aria-label="Wizualizacja osiedla z zaznaczonymi domami">
+        <image data-src="assets/img/masterplan.webp" data-src-sm="assets/img/masterplan-sm.webp" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/>
+        <g class="map__units" data-units></g>
+      </svg>
+    </div>
+    <p class="map__swipe">↔ Przesuń, aby zobaczyć całe osiedle</p>
+    <div class="map__tip" data-tip role="status" aria-live="polite" hidden></div>
+  </div>
+
+    <div class="list reveal" id="lista">
+      <div class="list__head">
+        <div>
+          <h3>Lista domów</h3>
+          <p class="list__summary" data-summary></p>
+        </div>
+        <div class="list__filters">
+          <div class="seg" role="group" aria-label="Status">
+            <button class="is-active" data-filter="all">Wszystkie</button>
+            <button data-filter="available">Dostępne</button>
+            <button data-filter="reserved">Rezerwacje</button>
+            <button data-filter="sold">Sprzedane</button>
+          </div>
+          <div class="seg" role="group" aria-label="Typ domu">
+            <button class="is-active" data-tfilter="all">Każdy typ</button>
+            <button data-tfilter="A">A</button>
+            <button data-tfilter="B">B</button>
+            <button data-tfilter="C">C</button>
+          </div>
+        </div>
+      </div>
+      <div class="list__table">
+        <table class="units-table">
+          <thead>
+            <tr>
+              <th><button data-sort="id">Dom</button></th>
+              <th><button data-sort="type">Typ</button></th>
+              <th><button data-sort="area">Pow. użytkowa</button></th>
+              <th><button data-sort="garden">Ogród</button></th>
+              <th><button data-sort="status">Status</button></th>
+              <th><button data-sort="price">Cena</button></th>
+              <th><span class="sr-only">Akcja</span></th>
+            </tr>
+          </thead>
+          <tbody data-table></tbody>
+        </table>
+        <p class="list__empty" data-empty hidden>Brak domów spełniających kryteria.</p>
+      </div>
+      <button class="list__more" data-more>Pokaż wszystkie domy <i class="chev chev--down"></i></button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RZUTY ============ -->
+<section class="types section" id="rzuty" aria-label="Rzuty i typy domów">
+  <div class="container">
+    <div class="types__head">
+      <h2 class="h2 reveal">Trzy układy,<br>jeden wysoki standard</h2>
+      <p class="reveal">Każdy dom ma otwartą strefę dzienną na parterze i prywatną część z sypialniami na poddaszu. Wybierz metraż dopasowany do Twojej rodziny.</p>
+    </div>
+    <div class="types__grid" data-types></div>
+  </div>
+</section>
+
+<!-- ============ OKOLICA ============ -->
+<section class="location section section--dark" id="lokalizacja" aria-label="Okolica">
+  <div class="container">
+    <h2 class="h2 reveal">Tarnów na<br>wyciągnięcie ręki</h2>
+    <div class="location__grid">
+      <div class="location__text reveal">
+        <p>Osiedle rośnie przy ulicy Świerkowej, w cichej, zielonej części Klikowej. Do przedszkola i szkoły dojdziesz pieszo, a do centrum miasta i na autostradę A4 dojedziesz w kilka minut.</p>
+        <ul class="distances">
+          <li><span>Przedszkole</span><b>450 m</b></li>
+          <li><span>Szkoła podstawowa</span><b>600 m</b></li>
+          <li><span>Market spożywczy</span><b>900 m</b></li>
+          <li><span>Przystanek MPK</span><b>250 m</b></li>
+          <li><span>Rynek w Tarnowie</span><b>10 min</b></li>
+          <li><span>Węzeł A4 Tarnów Zachód</span><b>7 min</b></li>
+          <li><span>Dworzec PKP</span><b>12 min</b></li>
+          <li><span>Kraków</span><b>55 min</b></li>
+        </ul>
+      </div>
+      <div class="location__map reveal">
+        <iframe title="Mapa – lokalizacja osiedla Świerkowy Zakątek" loading="lazy" referrerpolicy="no-referrer"
+          src="https://www.openstreetmap.org/export/embed.html?bbox=20.900%2C50.011%2C20.972%2C50.038&amp;layer=mapnik&amp;marker=50.0245%2C20.9360"></iframe>
+        <div class="location__pin"><svg><use href="#spruce"/></svg><div><b>Świerkowy Zakątek</b><span>ul. Świerkowa, Tarnów</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROCES ============ -->
+<section class="journey section" aria-label="Jak kupić dom">
+  <div class="container">
+    <div class="journey__head">
+      <h2 class="h2 reveal">Od pierwszej rozmowy<br>do kluczy w dłoni</h2>
+      <p class="reveal">Pięć prostych etapów. Na każdym z nich masz jednego opiekuna, który odpowie na pytania i przypilnuje formalności.</p>
+    </div>
+    <ol class="timeline" data-timeline>
+      <li class="reveal">
+        <span class="timeline__dot">1</span>
+        <span class="timeline__when">Dzień 1</span>
+        <h3>Spotkanie i wybór</h3>
+        <p>Pokazujemy działkę, próbki materiałów i pomagamy wybrać dom.</p>
+      </li>
+      <li class="reveal">
+        <span class="timeline__dot">2</span>
+        <span class="timeline__when">14 dni</span>
+        <h3>Bezpłatna rezerwacja</h3>
+        <p>Dom czeka na Ciebie – spokojnie złożysz wniosek kredytowy.</p>
+      </li>
+      <li class="reveal">
+        <span class="timeline__dot">3</span>
+        <span class="timeline__when">ok. 1 miesiąc</span>
+        <h3>Umowa u notariusza</h3>
+        <p>Umowa deweloperska, stała cena i wpłaty na rachunek powierniczy.</p>
+      </li>
+      <li class="reveal">
+        <span class="timeline__dot">4</span>
+        <span class="timeline__when">w trakcie budowy</span>
+        <h3>Zmiany i postęp prac</h3>
+        <p>Zgłaszasz zmiany lokatorskie i śledzisz budowę w relacjach online.</p>
+      </li>
+      <li class="reveal">
+        <span class="timeline__dot">5</span>
+        <span class="timeline__when">IV kw. 2027</span>
+        <h3>Odbiór i przeprowadzka</h3>
+        <p>Odbiór techniczny, akt własności i klucze. Witaj w domu!</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ============ WYKOŃCZENIE ============ -->
+<section class="finish" id="wykonczenie" aria-label="Wykończenie pod klucz">
+  <div class="finish__slides" data-fade>
+    <img src="assets/img/int-1.webp" alt="Salon z jadalnią – wizualizacja" loading="lazy" class="is-active">
+    <img src="assets/img/int-6.webp" alt="Salon z wyjściem do ogrodu" loading="lazy">
+    <img src="assets/img/int-5.webp" alt="Kuchnia z wyspą" loading="lazy">
+    <img src="assets/img/int-3.webp" alt="Salon z dużymi przeszkleniami" loading="lazy">
+  </div>
+  <div class="finish__shade"></div>
+  <div class="container finish__inner">
+    <h2 class="h2 h2--light reveal">Wykończenie<br>pod klucz</h2>
+    <div class="finish__card reveal">
+      <p>Wolisz wprowadzić się bez ekip remontowych? Wykończymy dom w jednym z trzech pakietów – od podłóg i łazienek po kuchnię na wymiar. Projektantka pomoże dobrać materiały, a koszt dopiszemy do umowy.</p>
+      <ul class="finish__packs">
+        <li><b>Jasny</b><span>od 1 450 zł/m²</span></li>
+        <li><b>Naturalny</b><span>od 1 750 zł/m²</span></li>
+        <li><b>Premium</b><span>od 2 150 zł/m²</span></li>
+      </ul>
+      <a href="#kontakt" class="btn btn--accent btn--wide" data-prefill="Dzień dobry, proszę o informacje o pakietach wykończenia pod klucz." data-topic="Wykończenie">Poznaj pakiety wykończenia <i class="arrow"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ BUDOWA ============ -->
+<section class="build section" id="budowa" aria-label="Relacja z budowy">
+  <div class="container">
+    <div class="build__head">
+      <div>
+        <p class="eyebrow reveal">Aktualizowane co miesiąc</p>
+        <h2 class="h2 reveal">Relacja z budowy</h2>
+      </div>
+      <div class="build__side reveal">
+        <div class="ring" style="--p:46">
+          <svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="34"/><circle cx="40" cy="40" r="34" class="ring__val"/></svg>
+          <b>46%</b>
+        </div>
+        <p>zaawansowania<br>I etapu</p>
+        <div class="build__arrows">
+          <button data-car="-1" aria-label="Poprzednie wpisy"><i class="chev chev--left"></i></button>
+          <button data-car="1" aria-label="Następne wpisy"><i class="chev chev--right"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="container">
+    <div class="carousel" data-carousel tabindex="0" aria-label="Wpisy z budowy"></div>
+    <div class="carousel__dots" data-car-dots aria-hidden="true"></div>
+  </div>
+</section>
+
+<!-- ============ FAQ ============ -->
+<section class="faq section" id="faq" aria-label="Warto wiedzieć">
+  <div class="container faq__grid">
+    <div>
+      <h2 class="h2 reveal">Warto<br>wiedzieć</h2>
+      <p class="faq__aside reveal">Nie znalazłeś odpowiedzi? Zadzwoń – <a href="tel:+48146000000">+48 14 600 00 00</a></p>
+    </div>
+    <div class="faq__list">
+      <details class="qa reveal"><summary>Jakie powierzchnie mają domy?</summary><p>Oferujemy trzy typy: A – 86,31 m², B – 105,52 m² i C – 112,02 m² powierzchni użytkowej. Domy skrajne (typ C) mają największe ogrody.</p></details>
+      <details class="qa reveal"><summary>Czy działka jest moją własnością?</summary><p>Tak. Każdy dom stoi na wydzielonej działce z osobną księgą wieczystą. Nie ma wspólnoty mieszkaniowej ani opłat administracyjnych.</p></details>
+      <details class="qa reveal"><summary>Gdzie zaparkuję samochód?</summary><p>Na dwóch miejscach postojowych bezpośrednio przed domem. Przy każdym przygotowaliśmy zasilanie pod ładowarkę samochodu elektrycznego.</p></details>
+      <details class="qa reveal"><summary>Co obejmuje stan deweloperski?</summary><p>Tynki gipsowe, wylewki z ogrzewaniem podłogowym, okna trzyszybowe, antywłamaniowe drzwi wejściowe, pompę ciepła, rekuperację i fotowoltaikę 4 kWp.</p></details>
+      <details class="qa reveal"><summary>Czy mogę zmienić układ pomieszczeń?</summary><p>Tak – do etapu stanu surowego zamkniętego bezpłatnie zmienimy układ ścianek działowych i punktów instalacji (jedna zmiana w cenie).</p></details>
+      <details class="qa reveal"><summary>Pomożecie w uzyskaniu kredytu?</summary><p>Współpracujemy z niezależnym doradcą, który bezpłatnie porówna oferty banków i pomoże skompletować dokumenty.</p></details>
+      <details class="qa reveal"><summary>Kiedy odbiorę klucze?</summary><p>Przekazanie domów z I etapu planujemy na IV kwartał 2027 r.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DEWELOPER ============ -->
+<section class="dev" aria-label="O deweloperze">
+  <div class="container dev__inner reveal">
+    <div class="dev__stats">
+      <div><b>17</b><span>lat na rynku</span></div>
+      <div><b>11</b><span>ukończonych inwestycji</span></div>
+      <div><b>480+</b><span>rodzin z kluczami</span></div>
+    </div>
+    <div class="dev__text">
+      <p class="eyebrow">Kto za tym stoi</p>
+      <p class="dev__name">Arkada Development</p>
+      <p>Lokalny deweloper z Tarnowa. Budujemy domy i mieszkania w regionie od 2009 roku – z własną ekipą wykonawczą i serwisem po odbiorze.</p>
+      <a href="#" class="btn btn--line-light">Poznaj dewelopera <i class="arrow"></i></a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KONTAKT ============ -->
+<section class="contact section" id="kontakt" aria-label="Kontakt">
+  <div class="container">
+    <div class="contact__head">
+      <h2 class="h2 reveal">Porozmawiajmy<br>o Twoim domu</h2>
+      <p class="reveal">Zostaw kontakt – oddzwonimy w ciągu jednego dnia roboczego i umówimy prezentację na terenie osiedla.</p>
+    </div>
+
+    <div class="contact__card reveal">
+      <aside class="contact__side">
+        <div class="person">
+          <div class="person__avatar" aria-hidden="true">AK</div>
+          <div><b>Anna Kowalczyk</b><span>Twoja opiekunka sprzedaży</span></div>
+        </div>
+        <a href="tel:+48146000000" class="contact__big">+48 14 600 00 00</a>
+        <a href="mailto:sprzedaz@swierkowyzakatek.pl" class="contact__mail">sprzedaz@swierkowyzakatek.pl</a>
+        <div class="contact__block">
+          <h4>Biuro sprzedaży</h4>
+          <p>ul. Świerkowa 12, 33-100 Tarnów<br>(na terenie inwestycji)</p>
+        </div>
+        <div class="contact__block">
+          <h4>Godziny otwarcia</h4>
+          <p>pon.–pt. 9:00–17:00<br>sob. 10:00–14:00</p>
+        </div>
+        <svg class="contact__tree" aria-hidden="true"><use href="#spruce"/></svg>
+      </aside>
+
+      <form class="form" data-form novalidate>
+        <fieldset class="topics">
+          <legend>W czym możemy pomóc?</legend>
+          <label><input type="radio" name="topic" value="Wybór domu" checked><span>Wybór domu</span></label>
+          <label><input type="radio" name="topic" value="Prezentacja"><span>Prezentacja na miejscu</span></label>
+          <label><input type="radio" name="topic" value="Kredyt"><span>Finansowanie</span></label>
+          <label><input type="radio" name="topic" value="Wykończenie"><span>Wykończenie</span></label>
+        </fieldset>
+
+        <div class="form__row">
+          <label class="fl"><input name="name" autocomplete="name" required placeholder=" "><span>Imię i nazwisko*</span></label>
+          <label class="fl"><input name="phone" type="tel" autocomplete="tel" required pattern="\+?[0-9 ]{9,15}" placeholder=" "><span>Telefon*</span></label>
+        </div>
+        <div class="form__row">
+          <label class="fl"><input name="email" type="email" autocomplete="email" required placeholder=" "><span>E-mail*</span></label>
+          <label class="fl fl--select"><select name="unit" data-unit-select><option value="">Jeszcze nie wiem</option></select><span>Wybrany dom</span></label>
+        </div>
+        <label class="fl"><textarea name="message" rows="3" data-message placeholder=" "></textarea><span>Wiadomość (opcjonalnie)</span></label>
+
+        <div class="pref">
+          <span>Preferowany kontakt:</span>
+          <label><input type="radio" name="pref" value="telefon" checked><span>Telefon</span></label>
+          <label><input type="radio" name="pref" value="email"><span>E-mail</span></label>
+        </div>
+
+        <div class="consents">
+          <label class="check"><input type="checkbox" data-all> <span><b>Akceptuję wszystkie zgody</b></span></label>
+          <label class="check"><input type="checkbox" name="rodo" required> <span>Zapoznałem/am się z <a href="#">polityką prywatności</a> i zgadzam się na przetwarzanie danych w celu obsługi zapytania.*</span></label>
+          <label class="check"><input type="checkbox" name="mkt"> <span>Chcę otrzymywać informacje o ofercie telefonicznie i e-mailowo.</span></label>
+        </div>
+
+        <div class="form__submit">
+          <button class="btn btn--accent" type="submit">Wyślij zapytanie <i class="arrow"></i></button>
+          <p class="form__note">* pola wymagane · odpowiadamy w 24 h</p>
+        </div>
+
+        <div class="form__ok" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3 3 7-7"/></svg>
+          <p><b>Dziękujemy!</b><br>Zapytanie dotarło do nas. Anna oddzwoni najpóźniej w następnym dniu roboczym.</p>
+          <button type="button" class="btn btn--line" data-again>Wyślij kolejne</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <a href="#top" class="logo logo--light" aria-label="Świerkowy Zakątek">
+          <svg class="logo__mark"><use href="#spruce"/></svg>
+          <span class="logo__text"><b>Świerkowy</b> Zakątek</span>
+        </a>
+        <p class="footer__claim">Własny dom. Własny ogród. Własne tempo.</p>
+      </div>
+      <div class="footer__col">
+        <h3>Biuro sprzedaży</h3>
+        <p>ul. Świerkowa 12<br>33-100 Tarnów</p>
+        <p><a href="tel:+48146000000">+48 14 600 00 00</a><br><a href="mailto:sprzedaz@swierkowyzakatek.pl">sprzedaz@swierkowyzakatek.pl</a></p>
+      </div>
+      <div class="footer__col">
+        <h3>Deweloper</h3>
+        <p>Arkada Development Sp. z o.o.<br>ul. Krakowska 180<br>33-100 Tarnów</p>
+        <p class="footer__legal">NIP: 873-000-12-34 · REGON: 360012345<br>KRS: 0000512345 (Sąd Rejonowy dla Krakowa-Śródmieścia, XII Wydział KRS)<br>Kapitał zakładowy: 100 000 zł</p>
+      </div>
+      <div class="footer__col">
+        <h3>Na skróty</h3>
+        <ul>
+          <li><a href="#o-osiedlu">Osiedle</a></li>
+          <li><a href="#domy">Wybór domu</a></li>
+          <li><a href="#rzuty">Rzuty</a></li>
+          <li><a href="#lokalizacja">Okolica</a></li>
+          <li><a href="#budowa">Relacja z budowy</a></li>
+          <li><a href="#kontakt">Kontakt</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer__word" aria-hidden="true">Świerkowy Zakątek</p>
+    <p class="footer__disclaimer">Wizualizacje mają charakter poglądowy. Strona nie stanowi oferty w rozumieniu art. 66 Kodeksu cywilnego. Prospekt informacyjny dostępny w biurze sprzedaży.</p>
+    <div class="footer__bottom">
+      <span>© 2026 Arkada Development Sp. z o.o.</span>
+      <a href="#">Polityka prywatności</a>
+      <a href="#">Cookies</a>
+      <span class="footer__social"><a href="#">Instagram</a> · <a href="#">Facebook</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MODAL ============ -->
+<div class="modal" data-modal hidden>
+  <div class="modal__backdrop" data-close></div>
+  <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+    <button class="modal__close" data-close aria-label="Zamknij">×</button>
+    <div class="modal__grid">
+      <div class="modal__plan">
+        <div class="seg seg--light" role="tablist">
+          <button role="tab" class="is-active" data-floor="parter" aria-selected="true">Parter</button>
+          <button role="tab" data-floor="pietro" aria-selected="false">Poddasze</button>
+        </div>
+        <img alt="" data-modal-plan>
+      </div>
+      <div class="modal__info">
+        <span class="status" data-modal-status></span>
+        <h3 id="modal-title" data-modal-title></h3>
+        <p class="modal__type" data-modal-type></p>
+        <dl class="modal__spec" data-modal-spec></dl>
+        <p class="modal__price" data-modal-price></p>
+        <div class="btn-col">
+          <a href="#kontakt" class="btn btn--accent btn--wide" data-modal-ask>Zapytaj o ten dom <i class="arrow"></i></a>
+          <a href="tel:+48146000000" class="btn btn--line btn--wide">Zadzwoń: +48 14 600 00 00</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="lightbox" data-lightbox hidden>
+  <button class="modal__close" data-close aria-label="Zamknij">×</button>
+  <img alt="" data-lightbox-img>
+</div>
+
+<script src="assets/js/main.js" defer></script>
+</body>
+</html>

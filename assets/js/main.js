@@ -1,4 +1,4 @@
-/* Świerkowy Zakątek – v1.1 · vanilla JS, zero zależności */
+/* Solskiego Park – v1.1 · vanilla JS, zero zależności */
 (() => {
   'use strict';
 
@@ -13,41 +13,37 @@
      DANE (statyczne – prototyp)
      --------------------------------------------------------- */
   const TYPES = {
-    A: { name: 'Typ A', kind: 'szeregowy', area: 86.31, rooms: 5, baths: 2, parter: 44.62, pietro: 41.69, plot: '≈ 190 m²', garden: 'ogród od 96 m²' },
-    B: { name: 'Typ B', kind: 'szeregowy z dużym ogrodem', area: 105.52, rooms: 4, baths: 2, parter: 55.18, pietro: 50.34, plot: '≈ 320 m²', garden: 'ogród od 198 m²', featured: true },
-    C: { name: 'Typ C', kind: 'skrajny, bliźniaczy', area: 112.02, rooms: 6, baths: 2, parter: 57.93, pietro: 54.09, plot: '≈ 480 m²', garden: 'ogród od 312 m²' },
+    A: { kind: 'bliźniak', area: 65.88, bedrooms: 2, baths: 2, parter: 34.18, pietro: 31.70 },
   };
   const STATUS = { available: 'Dostępny', reserved: 'Rezerwacja', sold: 'Sprzedany' };
   const STATUS_ORDER = { available: 0, reserved: 1, sold: 2 };
 
-  // [id, typ, ogród m², status, cena]
+  // [id, typ, status, cena]
   const RAW = [
-    ['A1', 'C', 312, 'sold', 0], ['A2', 'A', 118, 'available', 599000], ['A3', 'A', 96, 'reserved', 589000],
-    ['A4', 'A', 96, 'sold', 0], ['A5', 'A', 96, 'available', 589000], ['A6', 'A', 96, 'available', 589000],
-    ['A7', 'A', 96, 'reserved', 589000], ['A8', 'A', 98, 'available', 594000], ['A9', 'A', 98, 'sold', 0],
-    ['A10', 'A', 98, 'available', 594000], ['A11', 'A', 102, 'available', 594000], ['A12', 'A', 104, 'reserved', 599000],
-    ['A13', 'A', 142, 'available', 619000],
-    ['B1', 'C', 386, 'available', 829000], ['B2', 'B', 214, 'sold', 0], ['B3', 'B', 198, 'sold', 0],
-    ['B4', 'B', 198, 'available', 719000], ['B5', 'B', 198, 'available', 719000], ['B6', 'B', 205, 'reserved', 724000],
-    ['B7', 'B', 205, 'sold', 0], ['B8', 'B', 210, 'available', 729000], ['B9', 'B', 210, 'available', 729000],
-    ['B10', 'B', 215, 'sold', 0], ['B11', 'B', 218, 'available', 739000], ['B12', 'B', 224, 'reserved', 744000],
-    ['B13', 'B', 292, 'available', 769000],
+    // TODO: ceny i statusy do potwierdzenia
+    ['A1', 'A', 'available', 619000], ['A2', 'A', 'available', 599000], ['A3', 'A', 'available', 589000],
+    ['A4', 'A', 'available', 589000], ['A5', 'A', 'available', 589000], ['A6', 'A', 'available', 589000],
+    ['A7', 'A', 'available', 589000], ['A8', 'A', 'available', 594000], ['A9', 'A', 'available', 594000],
+    ['A10', 'A', 'available', 619000],
   ];
 
   // Obrysy domów na wizualizacji 1920×1080
-  const POLY = {"A1":[[102,344],[170,285],[277,308],[357,337],[385,352],[385,483],[250,507],[118,480],[118,352]],"A2":[[385,455],[385,352],[357,337],[280,310],[315,279],[488,247],[543,308],[543,417]],"A3":[[543,417],[543,308],[488,247],[500,245],[643,217],[693,276],[693,375]],"A4":[[693,375],[693,276],[643,217],[643,217],[774,190],[822,248],[822,334]],"A5":[[822,334],[822,248],[774,190],[892,165],[933,219],[933,307]],"A6":[[933,307],[933,219],[892,165],[950,153],[997,145],[1033,195],[1033,280]],"A7":[[1033,280],[1033,195],[997,145],[1087,130],[1118,176],[1118,253]],"A8":[[1118,253],[1118,176],[1087,130],[1170,116],[1196,158],[1196,232]],"A9":[[1196,232],[1196,158],[1170,116],[1217,108],[1240,104],[1263,143],[1263,210]],"A10":[[1263,210],[1263,143],[1240,104],[1304,95],[1323,131],[1323,193]],"A11":[[1323,193],[1323,131],[1304,95],[1364,85],[1380,118],[1380,180]],"A12":[[1380,180],[1380,118],[1364,85],[1417,77],[1430,108],[1430,169]],"A13":[[1430,169],[1430,108],[1417,77],[1465,70],[1475,98],[1474,160]],"B1":[[609,507],[682,422],[960,500],[1032,535],[1030,625],[1012,705],[895,760],[632,667],[632,522]],"B2":[[1032,640],[1032,535],[960,500],[810,457],[875,418],[1076,356],[1151,439],[1151,575]],"B3":[[1151,575],[1151,439],[1076,356],[1188,321],[1272,390],[1272,512]],"B4":[[1272,512],[1272,390],[1177,312],[1305,270],[1388,338],[1388,448]],"B5":[[1388,448],[1388,338],[1305,270],[1390,242],[1470,301],[1470,403]],"B6":[[1470,403],[1470,301],[1389,241],[1476,212],[1550,267],[1550,359]],"B7":[[1550,359],[1550,267],[1476,212],[1541,189],[1612,240],[1612,324]],"B8":[[1612,324],[1612,240],[1541,189],[1605,167],[1671,215],[1671,293]],"B9":[[1671,293],[1671,215],[1605,167],[1654,150],[1721,193],[1721,268]],"B10":[[1721,268],[1721,193],[1652,149],[1703,132],[1767,172],[1767,245]],"B11":[[1767,245],[1767,172],[1703,132],[1742,118],[1804,156],[1804,229]],"B12":[[1804,229],[1804,156],[1742,118],[1780,105],[1838,141],[1838,214]],"B13":[[1838,214],[1838,141],[1780,105],[1810,95],[1864,129],[1864,202]]};
+  // masterplan1: 5 bliźniaków, każdy podzielony w połowie (filar między drzwiami) na 2 domy; A1 = najbliżej, A10 = najdalej
+  const POLY = {"A1":[[170,457],[390,358],[413,358],[517,480],[517,655],[312,706],[184,634],[184,471]],"A2":[[413,358],[436,358],[672,450],[664,471],[660,620],[517,655],[517,480]],"A3":[[806,347],[965,275],[988,275],[1079,359],[1079,488],[959,511],[821,473],[821,356]],"A4":[[988,275],[1011,275],[1174,341],[1166,350],[1166,471],[1079,488],[1079,359]],"A5":[[1159,283],[1271,226],[1304,226],[1383,290],[1383,395],[1296,415],[1170,398],[1170,293]],"A6":[[1304,226],[1338,226],[1448,278],[1442,287],[1442,381],[1383,395],[1383,290]],"A7":[[1426,230],[1518,184],[1551,184],[1610,240],[1610,329],[1551,344],[1438,329],[1438,235]],"A8":[[1551,184],[1585,184],[1665,228],[1658,235],[1658,318],[1610,329],[1610,240]],"A9":[[1642,195],[1717,158],[1736,158],[1809,197],[1809,270],[1752,281],[1650,278],[1650,204]],"A10":[[1736,158],[1757,158],[1845,192],[1840,199],[1840,264],[1809,270],[1809,197]]};
 
-  const UNITS = RAW.map(([id, type, garden, status, price]) => ({ id, type, garden, status, price, t: TYPES[type], area: TYPES[type].area, poly: POLY[id], num: +id.slice(1) + (id[0] === 'B' ? 100 : 0) }));
+  // każdy bliźniak = 2 lokale: nieparzyste numery to lewa połówka, parzyste prawa (patrząc od ulicy)
+  const SIDE = { L: 'lewy', R: 'prawy' };
+  const UNITS = RAW.map(([id, type, status, price]) => ({ id, type, status, price, t: TYPES[type], area: TYPES[type].area, poly: POLY[id], num: +id.slice(1), side: +id.slice(1) % 2 ? 'L' : 'R' }));
   const byId = id => UNITS.find(u => u.id === id);
   const freeCount = UNITS.filter(u => u.status === 'available').length;
   $$('[data-free-count]').forEach(el => el.textContent = freeCount);
 
   const POSTS = [
-    { m: 'Wrzesień 2026', img: 'assets/img/ext-5.webp', title: 'Rząd A rośnie w górę', text: 'Stropy nad parterem gotowe we wszystkich trzynastu domach rzędu A. Trwa murowanie ścian poddasza, a w rzędzie B – ścian parteru.' },
-    { m: 'Sierpień 2026', img: 'assets/img/ext-4.webp', title: 'Fundamenty zakończone', text: 'Ławy i ściany fundamentowe są gotowe, izolacje wykonane. Na placu stanął drugi żuraw, który przyspieszy prace w rzędzie B.' },
-    { m: 'Lipiec 2026', img: 'assets/img/ext-3.webp', title: 'Roboty ziemne i przyłącza', text: 'Wylewamy ławy fundamentowe. Uruchomiliśmy przyłącza wody i prądu, a biuro sprzedaży przeniosło się na teren inwestycji.' },
-    { m: 'Czerwiec 2026', img: 'assets/img/ext-1.webp', title: 'Pierwsza łopata wbita', text: 'Oficjalny start budowy I etapu: geodezyjne wytyczenie budynków, ogrodzenie terenu i droga technologiczna.' },
-    { m: 'Maj 2026', img: 'assets/img/ext-2.webp', title: 'Pozwolenie na budowę', text: 'Otrzymaliśmy prawomocne pozwolenie na budowę całego osiedla i rozpoczęliśmy przedsprzedaż domów.' },
+    { m: 'Wrzesień 2026', img: null, title: 'Budynki rosną w górę', text: 'Stropy nad parterem gotowe we wszystkich pięciu bliźniakach. Trwa murowanie ścian poddasza.' },
+    { m: 'Sierpień 2026', img: null, title: 'Fundamenty zakończone', text: 'Ławy i ściany fundamentowe są gotowe, izolacje wykonane. Na placu stanął żuraw, który przyspieszy murowanie ścian.' },
+    { m: 'Lipiec 2026', img: null, title: 'Roboty ziemne i przyłącza', text: 'Wylewamy ławy fundamentowe. Uruchomiliśmy przyłącza wody i prądu, a biuro sprzedaży przeniosło się na teren inwestycji.' },
+    { m: 'Czerwiec 2026', img: null, title: 'Pierwsza łopata wbita', text: 'Oficjalny start budowy I etapu: geodezyjne wytyczenie budynków, ogrodzenie terenu i droga technologiczna.' },
+    { m: 'Maj 2026', img: null, title: 'Pozwolenie na budowę', text: 'Otrzymaliśmy prawomocne pozwolenie na budowę całego osiedla i rozpoczęliśmy przedsprzedaż domów.' },
   ];
 
   /* ---------------------------------------------------------
@@ -116,7 +112,7 @@
     g.setAttribute('class', `unit unit--${u.status}`);
     g.setAttribute('tabindex', '0');
     g.setAttribute('role', 'button');
-    g.setAttribute('aria-label', `Dom ${u.id}, ${u.t.name}, ${STATUS[u.status]}${u.price ? ', ' + fmtPrice(u.price) : ''}`);
+    g.setAttribute('aria-label', `Dom ${u.id}, lokal ${SIDE[u.side]}, ${STATUS[u.status]}${u.price ? ', ' + fmtPrice(u.price) : ''}`);
     g.dataset.id = u.id;
     const p = document.createElementNS(svgNS, 'polygon');
     p.setAttribute('points', u.poly.map(pt => pt.join(',')).join(' '));
@@ -141,14 +137,15 @@
 
   const hot = (id, on) => { unitEls[id]?.classList.toggle('is-hot', on); rowEls[id]?.classList.toggle('is-hot', on); };
 
+  let tipId = null; // dom, dla którego tooltip jest otwarty (po kliknięciu)
   const showTip = (u, evt) => {
-    if (matchMedia('(max-width: 860px)').matches) return;
     tip.innerHTML = `
       <h4>Dom ${u.id} <span class="status status--${u.status}">${STATUS[u.status]}</span></h4>
-      <p class="type">${u.t.name} · ${u.t.kind}</p>
-      <dl><dt>Pow. użytkowa</dt><dd>${fmtArea(u.area)}</dd><dt>Pokoje</dt><dd>${u.t.rooms}</dd><dt>Ogród</dt><dd>${u.garden} m²</dd></dl>
+      <p class="type">Lokal ${SIDE[u.side]} · ${u.t.kind}</p>
+      <dl><dt>Pow. użytkowa</dt><dd>${fmtArea(u.area)}</dd><dt>Sypialnie</dt><dd>${u.t.bedrooms}</dd><dt>Łazienki</dt><dd>${u.t.baths}</dd></dl>
       <p class="price">${u.status === 'sold' ? 'Sprzedany' : fmtPrice(u.price)}</p>
-      <p class="more">Kliknij, aby zobaczyć kartę domu →</p>`;
+      <button type="button" class="more" data-tip-open>Zobacz kartę domu →</button>`;
+    tipId = u.id;
     tip.hidden = false;
     moveTip(evt);
   };
@@ -162,7 +159,7 @@
     if (y - h - 18 < 10) y = h + 28;
     tip.style.left = x + 'px'; tip.style.top = y + 'px';
   };
-  const hideTip = () => { tip.hidden = true; $$('.is-hot').forEach(el => el.classList.remove('is-hot')); };
+  const hideTip = () => { tip.hidden = true; tipId = null; $$('.is-hot').forEach(el => el.classList.remove('is-hot')); };
 
   const revealRow = id => {
     const tr = rowEls[id];
@@ -170,12 +167,25 @@
     const top = tr.offsetTop - tableBox.clientHeight / 2 + tr.offsetHeight / 2;
     tableBox.scrollTo({ top, behavior: reduceMotion ? 'auto' : 'smooth' });
   };
-  gUnits.addEventListener('pointerover', e => { const g = e.target.closest('.unit'); if (g) { hot(g.dataset.id, true); showTip(byId(g.dataset.id), e); revealRow(g.dataset.id); } });
-  gUnits.addEventListener('pointermove', e => { if (!tip.hidden) moveTip(e); });
-  gUnits.addEventListener('pointerout', e => { const g = e.target.closest('.unit'); if (g) { hot(g.dataset.id, false); tip.hidden = true; } });
-  gUnits.addEventListener('focusin', e => { const g = e.target.closest('.unit'); if (g) { hot(g.dataset.id, true); showTip(byId(g.dataset.id), { target: g }); } });
-  gUnits.addEventListener('focusout', hideTip);
-  gUnits.addEventListener('click', e => { const g = e.target.closest('.unit'); if (g) openModal(g.dataset.id); });
+  // najechanie: tylko podświetlenie domu i wiersza; tooltip pokazuje się dopiero po kliknięciu
+  gUnits.addEventListener('pointerover', e => { const g = e.target.closest('.unit'); if (g) { hot(g.dataset.id, true); revealRow(g.dataset.id); } });
+  gUnits.addEventListener('pointerout', e => { const g = e.target.closest('.unit'); if (g && g.dataset.id !== tipId) hot(g.dataset.id, false); });
+  gUnits.addEventListener('focusin', e => { const g = e.target.closest('.unit'); if (g) hot(g.dataset.id, true); });
+  gUnits.addEventListener('focusout', e => { const g = e.target.closest('.unit'); if (g && g.dataset.id !== tipId) hot(g.dataset.id, false); });
+  gUnits.addEventListener('click', e => {
+    const g = e.target.closest('.unit');
+    if (!g) return;
+    e.stopPropagation();
+    const id = g.dataset.id;
+    // mobile (tooltip ukryty w CSS) albo drugie kliknięcie w ten sam dom → karta domu
+    if (matchMedia('(max-width: 860px)').matches || tipId === id) { hideTip(); openModal(id); return; }
+    hideTip();
+    hot(id, true);
+    showTip(byId(id), e);
+  });
+  tip.addEventListener('click', e => { if (e.target.closest('[data-tip-open]')) { const id = tipId; hideTip(); openModal(id); } });
+  document.addEventListener('click', e => { if (!tip.hidden && !tip.contains(e.target)) hideTip(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !tip.hidden) hideTip(); });
   gUnits.addEventListener('keydown', e => { const g = e.target.closest('.unit'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openModal(g.dataset.id); } });
   addEventListener('scroll', () => { if (!tip.hidden) hideTip(); }, { passive: true });
 
@@ -189,12 +199,12 @@
   const wide = matchMedia('(min-width: 1101px)');
   const tableBox = $('.list__table');
   $('[data-show-all]').addEventListener('change', e => mapEl.classList.toggle('show-all', e.target.checked));
-  const state = { status: 'all', type: 'all', sort: 'id', dir: 1, open: false };
+  const state = { status: 'all', side: 'all', sort: 'id', dir: 1, open: false };
 
   UNITS.forEach(u => {
     const tr = document.createElement('tr');
     tr.dataset.id = u.id;
-    tr.innerHTML = `<td>${u.id}</td><td>${u.type}</td><td>${fmtArea(u.area)}</td><td>${u.garden} m²</td>
+    tr.innerHTML = `<td>${u.id}</td><td>${SIDE[u.side]}</td><td>${fmtArea(u.area)}</td>
       <td><span class="status status--${u.status}">${STATUS[u.status]}</span></td><td>${fmtPrice(u.price)}</td>
       <td><span class="see">Karta domu <i class="arrow"></i></span></td>`;
     rowEls[u.id] = tr;
@@ -208,8 +218,8 @@
       const vb = key === 'id' ? b.num : key === 'status' ? STATUS_ORDER[b.status] : key === 'price' ? (b.price || Infinity) : b[key];
       return (va > vb ? 1 : va < vb ? -1 : a.num - b.num) * state.dir;
     });
-    const match = u => (state.status === 'all' || u.status === state.status) && (state.type === 'all' || u.type === state.type);
-    const filtered = state.status !== 'all' || state.type !== 'all';
+    const match = u => (state.status === 'all' || u.status === state.status) && (state.side === 'all' || u.side === state.side);
+    const filtered = state.status !== 'all' || state.side !== 'all';
     let shown = 0, matched = 0;
     sorted.forEach(u => {
       const ok = match(u);
@@ -233,7 +243,6 @@
   };
 
   $$('[data-filter]').forEach(b => b.addEventListener('click', () => { state.status = b.dataset.filter; $$('[data-filter]').forEach(x => x.classList.toggle('is-active', x === b)); render(); }));
-  $$('[data-tfilter]').forEach(b => b.addEventListener('click', () => { state.type = b.dataset.tfilter; $$('[data-tfilter]').forEach(x => x.classList.toggle('is-active', x === b)); render(); }));
   $$('[data-sort]').forEach(b => b.addEventListener('click', () => { state.dir = state.sort === b.dataset.sort ? -state.dir : 1; state.sort = b.dataset.sort; render(); }));
   moreBtn.addEventListener('click', () => { state.open = !state.open; render(); if (!state.open) list.scrollIntoView({ block: 'start' }); });
 
@@ -243,9 +252,8 @@
   render();
   wide.addEventListener('change', render);
 
-  const showType = key => {
-    state.type = key; state.status = 'available'; state.open = true;
-    $$('[data-tfilter]').forEach(x => x.classList.toggle('is-active', x.dataset.tfilter === key));
+  const showSide = key => {
+    state.side = key; state.status = 'available'; state.open = true;
     $$('[data-filter]').forEach(x => x.classList.toggle('is-active', x.dataset.filter === 'available'));
     render();
     $('#domy').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
@@ -261,7 +269,7 @@
 
   const setFloor = floor => {
     $$('[data-floor]', modal).forEach(b => { const on = b.dataset.floor === floor; b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on); });
-    planImg.src = `assets/img/plany/typ-${current.type.toLowerCase()}-${floor}.webp`;
+    planImg.src = `assets/img/plany/lokal-${SIDE[current.side]}-${floor}.webp`;
     planImg.alt = `Rzut ${floor === 'parter' ? 'parteru' : 'poddasza'} – dom ${current.id}`;
   };
 
@@ -270,10 +278,10 @@
     const st = $('[data-modal-status]');
     st.className = `status status--${u.status}`; st.textContent = STATUS[u.status];
     $('[data-modal-title]').textContent = `Dom ${u.id}`;
-    $('[data-modal-type]').textContent = `${u.t.name} · ${u.t.kind} · rząd ${u.id[0]}`;
+    $('[data-modal-type]').textContent = `Lokal ${SIDE[u.side]} · ${u.t.kind}`;
     $('[data-modal-spec]').innerHTML = [
-      ['Pow. użytkowa', fmtArea(u.area)], ['Pokoje', u.t.rooms], ['Parter', fmtArea(u.t.parter)],
-      ['Poddasze', fmtArea(u.t.pietro)], ['Ogród', u.garden + ' m²'], ['Łazienki', u.t.baths],
+      ['Pow. użytkowa', fmtArea(u.area)], ['Sypialnie', u.t.bedrooms], ['Parter', fmtArea(u.t.parter)],
+      ['Poddasze', fmtArea(u.t.pietro)], ['Łazienki', u.t.baths], ['Ogród', 'własny'],
     ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
     $('[data-modal-price]').innerHTML = u.status === 'sold'
       ? 'Sprzedany<small>Sprawdź podobne dostępne domy na liście</small>'
@@ -292,11 +300,19 @@
   });
   $('[data-modal-ask]').addEventListener('click', e => {
     e.preventDefault(); closeModal();
-    prefill(`Dzień dobry, interesuje mnie dom ${current.id} (${current.t.name}, ${fmtArea(current.area)}). Proszę o kontakt.`, current.id, 'Wybór domu');
+    prefill(`Dzień dobry, interesuje mnie dom ${current.id} (lokal ${SIDE[current.side]}, ${fmtArea(current.area)}). Proszę o kontakt.`, current.id, 'Wybór domu');
   });
 
-  const lb = $('[data-lightbox]'), lbImg = $('[data-lightbox-img]');
-  const openLb = (src, alt, from) => { lbImg.src = src; lbImg.alt = alt; lastFocus = from; lb.hidden = false; document.body.classList.add('is-locked'); $('.modal__close', lb).focus(); };
+  // podgląd rzutów: parter i poddasze obok siebie, z podpisami
+  const lb = $('[data-lightbox]');
+  const FLOORS = [['parter', 'Parter', 'parteru'], ['pietro', 'Poddasze', 'poddasza']];
+  const openPlans = (img, name, from) => {
+    $('[data-lightbox-title]', lb).textContent = name;
+    $('[data-lightbox-plans]', lb).innerHTML = FLOORS.map(([f, label, gen]) => `
+      <figure><img src="assets/img/plany/${img}-${f}.webp" alt="Rzut ${gen} – ${name}">
+      <figcaption>${label} · ${fmtArea(TYPES.A[f])}</figcaption></figure>`).join('');
+    lastFocus = from; lb.hidden = false; document.body.classList.add('is-locked'); lb.scrollTop = 0; $('.modal__close', lb).focus();
+  };
   const closeLb = () => { lb.hidden = true; document.body.classList.remove('is-locked'); lastFocus?.focus?.({ preventScroll: true }); };
   lb.addEventListener('click', closeLb);
   addEventListener('keydown', e => {
@@ -309,29 +325,37 @@
   /* ---------------------------------------------------------
      TYPY DOMÓW – kafle
      --------------------------------------------------------- */
+  // 2 karty: lewy i prawy lokal (pliki: plany/{img}-{parter|pietro}.webp)
+  const T = TYPES.A;
+  const PILLS = ['salon z otwartą kuchnią', '2 osobne sypialnie', `${T.baths} łazienki`, 'ogród', 'własna działka', '2 miejsca parkingowe'];
+  const PLANS = [
+    { key: 'L', name: 'Lokal lewy', img: 'lokal-lewy', area: fmtArea(T.area), meta: PILLS },
+    { key: 'R', name: 'Lokal prawy', img: 'lokal-prawy', area: fmtArea(T.area), meta: PILLS },
+  ];
+  const planById = Object.fromEntries(PLANS.map(p => [p.key, p]));
   const typesGrid = $('[data-types]');
-  typesGrid.innerHTML = Object.entries(TYPES).map(([key, t]) => {
-    const all = UNITS.filter(u => u.type === key), free = all.filter(u => u.status === 'available');
+  typesGrid.innerHTML = PLANS.map(p => {
+    const all = UNITS.filter(u => p.key === 'all' || u.side === p.key), free = all.filter(u => u.status === 'available');
     const min = free.length ? Math.min(...free.map(u => u.price)) : 0;
+    const ids = p.key === 'all' ? 'lokale lewy i prawy' : `domy ${all.map(u => u.id).join(', ')}`;
     return `
-    <article class="type reveal${t.featured ? ' type--featured' : ''}" data-type="${key}">
-      ${t.featured ? '<span class="type__flag">Najczęściej wybierany</span>' : ''}
+    <article class="type reveal" data-type="${p.key}">
       <div class="type__plan">
-        <div class="seg seg--light" role="tablist" aria-label="Kondygnacja – ${t.name}">
+        <div class="seg seg--light" role="tablist" aria-label="Kondygnacja – ${p.name}">
           <button role="tab" class="is-active" aria-selected="true" data-tfloor="parter">Parter</button>
           <button role="tab" aria-selected="false" data-tfloor="pietro">Poddasze</button>
         </div>
-        <button class="type__zoom" aria-label="Powiększ rzut – ${t.name}">
-          <img src="assets/img/plany/typ-${key.toLowerCase()}-parter.webp" alt="Rzut parteru – ${t.name}" loading="lazy">
+        <button class="type__zoom" aria-label="Powiększ rzut – ${p.name}">
+          <img src="assets/img/plany/${p.img}-parter.webp" alt="Rzut parteru – ${p.name}" loading="lazy">
         </button>
       </div>
       <div class="type__body">
-        <p class="type__name">${t.name} · ${t.kind}</p>
-        <p class="type__area">${fmtArea(t.area)}</p>
-        <div class="type__meta"><span>${t.rooms} pokoi</span><span>${t.baths} łazienki</span><span>${t.garden}</span><span>działka ${t.plot}</span></div>
+        <p class="type__name">${p.name} · ${ids}</p>
+        <p class="type__area">${p.area}</p>
+        <div class="type__meta">${p.meta.map(m => `<span>${m}</span>`).join('')}</div>
         <div class="type__foot">
           <div class="type__price"><small>Cena od</small><b>${free.length ? fmtPrice(min) : 'wyprzedane'}</b><span class="type__free">${free.length} z ${all.length} wolnych</span></div>
-          <button class="btn btn--dark btn--sm" data-show-type="${key}"${free.length ? '' : ' disabled'}>Wolne domy</button>
+          <button class="btn btn--dark btn--sm" data-show-type="${p.key}"${free.length ? '' : ' disabled'}>Wolne domy</button>
         </div>
       </div>
     </article>`;
@@ -347,14 +371,14 @@
       const zoom = $('.type__zoom', card), img = $('img', zoom);
       zoom.classList.add('is-swapping');
       setTimeout(() => {
-        img.src = `assets/img/plany/typ-${key.toLowerCase()}-${fb.dataset.tfloor}.webp`;
-        img.alt = `Rzut ${fb.dataset.tfloor === 'parter' ? 'parteru' : 'poddasza'} – ${TYPES[key].name}`;
+        img.src = `assets/img/plany/${planById[key].img}-${fb.dataset.tfloor}.webp`;
+        img.alt = `Rzut ${fb.dataset.tfloor === 'parter' ? 'parteru' : 'poddasza'} – ${planById[key].name}`;
         img.onload = () => zoom.classList.remove('is-swapping');
       }, 200);
     }
     const z = e.target.closest('.type__zoom');
-    if (z) { const img = $('img', z); openLb(img.src, img.alt, z); }
-    if (e.target.closest('[data-show-type]')) showType(key);
+    if (z) openPlans(planById[key].img, planById[key].name, z);
+    if (e.target.closest('[data-show-type]')) showSide(key);
   });
 
   /* ---------------------------------------------------------
@@ -387,7 +411,9 @@
   const car = $('[data-carousel]');
   car.innerHTML = POSTS.map((p, i) => `
     <article class="post${i === 0 ? ' post--new' : ''}">
-      <img src="${p.img}" alt="${p.title}" loading="lazy">
+      ${p.img
+        ? `<img src="${p.img}" alt="${p.title}" loading="lazy">`
+        : `<div class="post__ph" role="img" aria-label="Brak zdjęcia – ${p.m}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Zdjęcie z budowy – do dodania</span><small>${p.m} · 16:10, min. 1200 px</small></div>`}
       <div class="post__body"><span class="post__date">${i === 0 ? 'Najnowszy · ' : ''}${p.m}</span><h3>${p.title}</h3><p>${p.text}</p></div>
     </article>`).join('');
   const carDots = $('[data-car-dots]');
@@ -412,7 +438,7 @@
   const form = $('[data-form]');
   const unitSelect = $('[data-unit-select]');
   unitSelect.innerHTML += UNITS.filter(u => u.status !== 'sold')
-    .map(u => `<option value="${u.id}">Dom ${u.id} · ${u.t.name} · ${fmtArea(u.area)}${u.status === 'reserved' ? ' (rezerwacja)' : ''}</option>`).join('');
+    .map(u => `<option value="${u.id}">Dom ${u.id} · lokal ${SIDE[u.side]} · ${fmtArea(u.area)}${u.status === 'reserved' ? ' (rezerwacja)' : ''}</option>`).join('');
 
   function prefill(msg, unitId, topic) {
     $('[data-message]').value = msg;

@@ -615,6 +615,37 @@ body.is-locked { overflow: hidden; }
   .tile b { font-size: 48px; }
 }
 
+/* =========================================================
+   POLITYKA PRYWATNOŚCI (polityka-prywatnosci.html)
+   ========================================================= */
+.legal-page { padding-bottom: 0; }
+.legal__bar { border-bottom: 1px solid var(--line); background: var(--paper); }
+.legal__bar-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: var(--header-h); }
+.legal__back { font-size: 15px; font-weight: 500; text-decoration: none; color: var(--ink-soft); }
+.legal__back:hover { color: var(--ink); }
+.legal { max-width: 820px; padding-top: clamp(40px, 7vw, 80px); padding-bottom: clamp(60px, 9vw, 110px); }
+.legal h1 { font-size: clamp(34px, 5vw, 54px); line-height: 1.05; letter-spacing: -.03em; font-weight: 500; }
+.legal__date { margin-top: 12px; font-size: 14px; color: var(--ink-soft); }
+.legal__lead { margin-top: 28px; font-size: 19px; color: var(--ink-soft); }
+.legal section { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--line); }
+.legal h2 { font-size: 23px; font-weight: 500; letter-spacing: -.015em; margin-bottom: 14px; }
+.legal p + p, .legal ul + p, .legal p + ul, .legal table + p, .legal p + table { margin-top: 14px; }
+.legal ul { padding-left: 22px; display: grid; gap: 6px; }
+.legal a { color: var(--accent-2); }
+.legal__table { width: 100%; border-collapse: collapse; font-size: 15px; background: var(--paper); border-radius: var(--radius); overflow: hidden; }
+.legal__table th, .legal__table td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--line); }
+.legal__table th { font-size: 13px; font-weight: 500; color: var(--ink-soft); }
+.legal__table tr:last-child td { border-bottom: 0; }
+.legal__foot { padding: 24px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--ink-soft); }
+@media (max-width: 640px) {
+  .legal__back { font-size: 14px; }
+  .legal__table thead { display: none; }
+  .legal__table, .legal__table tbody, .legal__table tr, .legal__table td { display: block; }
+  .legal__table tr { padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .legal__table td { border: 0; padding: 4px 14px; }
+  .legal__table td:first-child { font-weight: 500; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }

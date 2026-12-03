@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Solskiego Park – domy z ogrodem w Tarnowie</title>
-  <meta name="description" content="Solskiego Park – 10 domów z prywatnym ogrodem w zielonej części Tarnowa. Wybierz dom na interaktywnej mapie, porównaj rzuty i ceny.">
+  <meta name="description" content="Solskiego Park – 10 lokali mieszkalnych z prywatnym ogrodem w zielonej części Tarnowa. Wybierz dom na interaktywnej mapie, porównaj rzuty i ceny.">
   <meta name="theme-color" content="#1f3329">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231f3329'/%3E%3Cpath d='M20 5l6.5 8.5h-3.2l6 8h-3.8l7 9.5H7.5l7-9.5h-3.8l6-8h-3.2z' fill='%23d69b3c'/%3E%3Crect x='18.2' y='31' width='3.6' height='5' rx='1' fill='%23d69b3c'/%3E%3C/svg%3E">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%231f3329'/%3E%3Cg fill='%23d69b3c' transform='translate(3 3.5) scale(.85)'%3E%3Cpath d='M3.5 18.5 12 9.5h7v9z'/%3E%3Cpath d='M21 9.5h7l8.5 9H21z'/%3E%3Cpath d='M7 20.5h12V31H7z'/%3E%3Cpath d='M21 20.5h12V31H21z'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/hero.webp" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/hero.png" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -18,6 +18,8 @@
 <a class="skip-link" href="#main">Przejdź do treści</a>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <!-- Znak osiedla: lustrzany bliźniak (dach kopertowy z dwiema połówkami) -->
+  <symbol id="sp-mark" viewBox="0 0 40 40"><g fill="currentColor"><path d="M3.5 18.5 12 9.5h7v9z"/><path d="M21 9.5h7l8.5 9H21z"/><path fill-rule="evenodd" d="M7 20.5h12V31H7zM14.6 31v-6h2.8v6z"/><path fill-rule="evenodd" d="M21 20.5h12V31H21zM22.6 31v-6h2.8v6z"/></g></symbol>
   <symbol id="spruce" viewBox="0 0 40 40"><path d="M20 3l7 9.2h-3.4l6.4 8.6h-4l7.4 10.2H6.6L14 20.8h-4l6.4-8.6H13z" fill="currentColor"/><rect x="18.1" y="31" width="3.8" height="6" rx="1" fill="currentColor"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -27,7 +29,7 @@
 <header class="header is-top" id="header">
   <div class="header__inner">
     <a href="#top" class="logo" aria-label="Solskiego Park – strona główna">
-      <svg class="logo__mark"><use href="#spruce"/></svg>
+      <svg class="logo__mark"><use href="#sp-mark"/></svg>
       <span class="logo__text"><b>Solskiego</b> Park</span>
     </a>
     <nav class="header__nav" aria-label="Główna nawigacja">
@@ -35,7 +37,7 @@
       <a href="#domy">Domy</a>
       <a href="#rzuty">Rzuty</a>
       <a href="#lokalizacja">Okolica</a>
-      <a href="#budowa">Budowa</a>
+      <a href="#budowa" data-pre-start>Budowa</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="header__actions">
@@ -52,8 +54,8 @@
     <a href="#domy"><i>02</i>Domy</a>
     <a href="#rzuty"><i>03</i>Rzuty</a>
     <a href="#lokalizacja"><i>04</i>Okolica</a>
-    <a href="#budowa"><i>05</i>Budowa</a>
-    <a href="#faq"><i>06</i>FAQ</a>
+    <a href="#budowa" data-pre-start><i>05</i>Budowa</a>
+    <a href="#faq"><i>05</i>FAQ</a><!-- po starcie budowy: FAQ z powrotem na 06 -->
     <a href="#kontakt"><i>07</i>Kontakt</a>
   </nav>
   <div class="menu__foot">
@@ -72,22 +74,22 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="top" aria-label="Sekcja główna">
-  <div class="hero__media"><img src="assets/img/hero.webp" alt="Wizualizacja domów w zabudowie bliźniaczej o zmierzchu" fetchpriority="high"></div>
+  <div class="hero__media"><img src="assets/img/hero.png" alt="Wizualizacja domów w zabudowie bliźniaczej o zmierzchu" fetchpriority="high"></div>
   <div class="hero__shade"></div>
-  <div class="container hero__content">
-    <p class="badge-live reveal"><i></i>10 domów czeka na właścicieli</p>
+  <div class="container hero__content"><div class="hero__card">
+    <p class="badge-live reveal"><i></i>10 lokali mieszkalnych czeka na właścicieli</p>
     <h1 class="reveal">Własny dom.<br>Własny ogród.<br><em>Własne tempo.</em></h1>
-    <p class="hero__lead reveal">Kameralne osiedle 10 domów w Tarnowie-Krzyżu. Z dala od zgiełku, blisko szkoły, sklepów i centrum.</p>
+    <p class="hero__lead reveal">Kameralne osiedle 5 budynków 2-lokalowych w Tarnowie-Krzyżu. Z dala od zgiełku, blisko szkoły, sklepów i centrum.</p>
     <div class="hero__ctas reveal">
       <a href="#domy" class="btn btn--accent">Wybierz dom na mapie <i class="arrow"></i></a>
       <a href="#rzuty" class="btn btn--ghost-light">Rzuty</a>
     </div>
-  </div>
+  </div></div>
   <div class="container">
     <ul class="hero__strip reveal" aria-label="Najważniejsze informacje">
-      <li><b>10</b><span>domów na osiedlu</span></li>
+      <li><b>10</b><span>lokali mieszkalnych</span></li>
       <li><b>65,88 m²</b><span>powierzchni użytkowej</span></li>
-      <li><b>od 589 tys. zł</b><span>z dwoma miejscami postojowymi</span></li>
+      <li><b>od 529 tys. zł</b><span>z dwoma miejscami postojowymi</span></li>
       <li><b>IV kw. 2027</b><span>przekazanie kluczy</span></li>
     </ul>
   </div>
@@ -98,21 +100,21 @@
   <div class="container intro__grid">
     <div class="intro__text">
       <p class="eyebrow reveal">O osiedlu</p>
-      <h2 class="h2 reveal">Mały zakątek.<br>Dużo przestrzeni.</h2>
-      <p class="intro__lead reveal">Solskiego Park to rząd domów otoczonych zielenią, zaprojektowanych tak, by mieszkało się w nich wygodnie przez lata – bez wspólnych klatek i sąsiadów nad głową.</p>
+      <h2 class="h2 reveal">Więcej niż dom.<br>Twoja prywatna przestrzeń.</h2>
+      <p class="intro__lead reveal">Solskiego Park to rząd domów otoczonych zielenią, zaprojektowanych tak, by mieszkało się w nich wygodnie przez lata.</p>
       <ul class="ticks reveal">
-        <li><svg><use href="#i-check"/></svg>Osobne wejście, taras i ogród przy każdym domu</li>
+        <li><svg><use href="#i-check"/></svg>Osobne wejście i ogród przy każdym domu</li>
         <li><svg><use href="#i-check"/></svg>Dwie sypialnie na poddaszu i salon z wyjściem do ogrodu</li>
         <li><svg><use href="#i-check"/></svg>Działka na własność – bez wspólnoty i czynszu</li>
       </ul>
       <a href="#domy" class="btn btn--dark reveal">Sprawdź wolne domy <i class="arrow"></i></a>
     </div>
     <div class="intro__media reveal">
-      <img class="intro__big" src="assets/img/ext-front-driveway.webp" alt="Dom od frontu z podjazdem" width="1536" height="1024" loading="lazy">
+      <img class="intro__big" src="assets/img/ext-front-gardens.webp" alt="Dom w zabudowie bliźniaczej od frontu, otoczony ogrodem" width="1672" height="941" loading="lazy">
       <img class="intro__small" src="assets/img/int-intro-salon.webp" alt="Salon z wyjściem do ogrodu" width="1200" height="800" loading="lazy">
       <div class="seal" aria-hidden="true">
         <svg viewBox="0 0 120 120"><defs><path id="circ" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#circ">SOLSKIEGO PARK · TARNÓW · 2027 ·</textPath></text></svg>
-        <svg class="seal__tree"><use href="#spruce"/></svg>
+        <svg class="seal__tree"><use href="#sp-mark"/></svg>
       </div>
     </div>
   </div>
@@ -127,7 +129,7 @@
       <article class="pillar reveal">
         <span class="pillar__no">02</span>
         <h3>Rachunki pod kontrolą</h3>
-        <p>Pompa ciepła, rekuperacja i fotowoltaika 4 kWp w cenie. Dom w klasie energetycznej A.</p>
+        <p>Pompa ciepła i rekuperacja w cenie. Dom w klasie energetycznej A.</p>
       </article>
       <article class="pillar reveal">
         <span class="pillar__no">03</span>
@@ -147,7 +149,7 @@
     </div>
     <div class="bento">
       <figure class="tile tile--img tile--xl reveal">
-        <img class="is-house" src="assets/img/ext-back.webp" alt="Dom od strony ogrodu z tarasem" loading="lazy">
+        <img class="is-house" src="assets/img/back.png" alt="Dom od strony ogrodu" loading="lazy">
         <figcaption>Taras od południa<br>w każdym domu</figcaption>
       </figure>
       <div class="tile tile--accent reveal"><b data-count-to="10">10</b><span class="tile__unit">min</span><p>do Rynku w Tarnowie</p></div>
@@ -158,14 +160,14 @@
       </figure>
       <div class="tile tile--line reveal">
         <svg class="tile__icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/><circle cx="12" cy="12" r="3.5"/></svg>
-        <p><strong>Pompa ciepła i fotowoltaika</strong>Niższe rachunki od pierwszej zimy.</p>
+        <p><strong>Ekonomiczna pompa ciepła</strong>Niższe rachunki od pierwszej zimy.</p>
       </div>
       <div class="tile tile--light reveal"><b data-count-to="0">0</b><span class="tile__unit">zł</span><p>czynszu – bez wspólnoty i administracji</p></div>
       <figure class="tile tile--img tile--wide reveal">
         <img src="assets/img/int-bento-okna.webp" alt="Jasne wnętrze z dużym przeszkleniem na ogród" loading="lazy">
         <figcaption>Dużo światła – duże okna od ogrodu</figcaption>
       </figure>
-      <div class="tile tile--sage reveal"><b data-count-to="600">600</b><span class="tile__unit">m</span><p>do przedszkola</p></div>
+      <div class="tile tile--sage reveal"><b data-count-to="600">600</b><span class="tile__unit">m</span><p>do szkoły i przedszkola</p></div>
     </div>
   </div>
 </section>
@@ -240,9 +242,7 @@
 <section class="types section" id="rzuty" aria-label="Rzuty i typy domów">
   <div class="container">
     <div class="types__head">
-      <h2 class="h2 reveal">Rzuty</h2>
-      <p class="reveal">Każdy budynek to bliźniak z dwoma lustrzanymi lokalami i osobnymi wejściami. Na parterze otwarta strefa dzienna, na poddaszu prywatna część z sypialniami.</p>
-    </div>
+      <h2 class="h2 reveal">Rzuty</h2>    </div>
     <div class="types__grid" data-types></div>
   </div>
 </section>
@@ -339,11 +339,10 @@
 </section>
 
 <!-- ============ BUDOWA ============ -->
-<section class="build section" id="budowa" aria-label="Relacja z budowy">
+<section class="build section" id="budowa" aria-label="Relacja z budowy" data-pre-start>
   <div class="container">
     <div class="build__head">
       <div>
-        <p class="eyebrow reveal">Aktualizowane co miesiąc</p>
         <h2 class="h2 reveal">Relacja z budowy</h2>
       </div>
       <div class="build__side reveal">
@@ -374,9 +373,8 @@
     </div>
     <div class="faq__list">
       <details class="qa reveal"><summary>Jakie powierzchnie mają domy?</summary><p>Wszystkie domy mają ten sam, lustrzany układ – 65,88 m² powierzchni użytkowej (34,18 m² parteru i 31,70 m² poddasza): salon z otwartą kuchnią, 2 sypialnie i 2 łazienki.</p></details>
-      <details class="qa reveal"><summary>Czy działka jest moją własnością?</summary><p>Tak. Każdy dom stoi na wydzielonej działce z osobną księgą wieczystą. Nie ma wspólnoty mieszkaniowej ani opłat administracyjnych.</p></details>
       <details class="qa reveal"><summary>Gdzie zaparkuję samochód?</summary><p>Na dwóch miejscach postojowych bezpośrednio przed domem.</p></details>
-      <details class="qa reveal"><summary>Co obejmuje stan deweloperski?</summary><p>Tynki gipsowe, wylewki z ogrzewaniem podłogowym, okna trzyszybowe, antywłamaniowe drzwi wejściowe, pompę ciepła, rekuperację i fotowoltaikę 4 kWp.</p></details>
+      <details class="qa reveal"><summary>Co obejmuje stan deweloperski?</summary><p>Tynki gipsowe, wylewki z ogrzewaniem podłogowym, okna trzyszybowe, antywłamaniowe drzwi wejściowe, pompę ciepła i rekuperację.</p></details>
       <details class="qa reveal"><summary>Czy mogę zmienić układ pomieszczeń?</summary><p>Tak – do etapu stanu surowego zamkniętego bezpłatnie zmienimy układ ścianek działowych i punktów instalacji (jedna zmiana w cenie).</p></details>
       <details class="qa reveal"><summary>Pomożecie w uzyskaniu kredytu?</summary><p>Współpracujemy z niezależnym doradcą, który bezpłatnie porówna oferty banków i pomoże skompletować dokumenty.</p></details>
       <details class="qa reveal"><summary>Kiedy odbiorę klucze?</summary><p>Przekazanie domów z I etapu planujemy na IV kwartał 2027 r.</p></details>
@@ -394,7 +392,7 @@
         <p class="dev__sub">Doświadczenie budowlane, nowe spojrzenie na mieszkania i domy.</p>
       </div>
       <div class="dev__text">
-        <p class="dev__lead">Jesteśmy nową firmą deweloperską, za którą stoją właściciele posiadający ponad 20-letnie doświadczenie w branży budowlanej.</p>
+        <p class="dev__lead">Jesteśmy firmą deweloperską, za którą stoją właściciele posiadający ponad 20-letnie doświadczenie w branży budowlanej.</p>
         <p>Wiedzę i praktykę zdobywaną przez lata przekładamy na sposób, w jaki projektujemy i realizujemy nasze inwestycje. Współpracujemy z doświadczonymi ekipami wykonawczymi, a nad przebiegiem prac czuwamy osobiście, dbając o jakość, staranność wykonania i każdy istotny detal.</p>
         <p>Wierzymy, że dobry dom to nie tylko projekt i materiały, ale przede wszystkim odpowiedzialni ludzie, przemyślane rozwiązania i dbałość o przyszłych mieszkańców.</p>
       </div>
@@ -419,8 +417,8 @@
     <div class="contact__card reveal">
       <aside class="contact__side">
         <div class="person">
-          <div class="person__avatar" aria-hidden="true">AK</div>
-          <div><b>Anna Kowalczyk</b><span>Twoja opiekunka sprzedaży</span></div>
+          <div class="person__avatar" aria-hidden="true">MM</div>
+          <div><b>Marcin Miłkowski</b><span>Twój opiekun sprzedaży</span></div>
         </div>
         <a href="tel:+48606176360" class="contact__big">606-176-360</a>
         <a href="mailto:kontakt@mutohouse.pl" class="contact__mail">kontakt@mutohouse.pl</a>
@@ -435,7 +433,9 @@
         <svg class="contact__tree" aria-hidden="true"><use href="#spruce"/></svg>
       </aside>
 
-      <form class="form" data-form novalidate>
+      <form class="form" data-form action="send.php" method="post" novalidate>
+        <!-- pułapka na boty – niewidoczne dla ludzi, wypełniają je tylko automaty -->
+        <div class="form__hp" aria-hidden="true"><label>Strona www <input name="website" tabindex="-1" autocomplete="off"></label></div>
         <fieldset class="topics">
           <legend>W czym możemy pomóc?</legend>
           <label><input type="radio" name="topic" value="Wybór domu" checked><span>Wybór domu</span></label>
@@ -469,11 +469,12 @@
         <div class="form__submit">
           <button class="btn btn--accent" type="submit">Wyślij zapytanie <i class="arrow"></i></button>
           <p class="form__note">* pola wymagane · odpowiadamy w 24 h</p>
+          <p class="form__err" data-form-err role="alert" hidden>Nie udało się wysłać wiadomości. Spróbuj ponownie lub zadzwoń: <a href="tel:+48606176360">606-176-360</a>.</p>
         </div>
 
         <div class="form__ok" hidden>
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M7 12.5l3 3 7-7"/></svg>
-          <p><b>Dziękujemy!</b><br>Zapytanie dotarło do nas. Anna oddzwoni najpóźniej w następnym dniu roboczym.</p>
+          <p><b>Dziękujemy!</b><br>Zapytanie dotarło do nas. Marcin oddzwoni najpóźniej w następnym dniu roboczym.</p>
           <button type="button" class="btn btn--line" data-again>Wyślij kolejne</button>
         </div>
       </form>
@@ -489,7 +490,7 @@
     <div class="footer__top">
       <div class="footer__brand">
         <a href="#top" class="logo logo--light" aria-label="Solskiego Park">
-          <svg class="logo__mark"><use href="#spruce"/></svg>
+          <svg class="logo__mark"><use href="#sp-mark"/></svg>
           <span class="logo__text"><b>Solskiego</b> Park</span>
         </a>
         <p class="footer__claim">Własny dom. Własny ogród. Własne tempo.</p>
@@ -511,7 +512,7 @@
           <li><a href="#domy">Wybór domu</a></li>
           <li><a href="#rzuty">Rzuty</a></li>
           <li><a href="#lokalizacja">Okolica</a></li>
-          <li><a href="#budowa">Relacja z budowy</a></li>
+          <li data-pre-start><a href="#budowa">Relacja z budowy</a></li>
           <li><a href="#kontakt">Kontakt</a></li>
         </ul>
       </div>

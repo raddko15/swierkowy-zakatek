@@ -20,11 +20,10 @@
 
   // [id, typ, status, cena]
   const RAW = [
-    // TODO: ceny i statusy do potwierdzenia
-    ['A1', 'A', 'available', 619000], ['A2', 'A', 'available', 599000], ['A3', 'A', 'available', 589000],
-    ['A4', 'A', 'available', 589000], ['A5', 'A', 'available', 589000], ['A6', 'A', 'available', 589000],
-    ['A7', 'A', 'available', 589000], ['A8', 'A', 'available', 594000], ['A9', 'A', 'available', 594000],
-    ['A10', 'A', 'available', 619000],
+    ['A1', 'A', 'available', 529000], ['A2', 'A', 'available', 529000], ['A3', 'A', 'available', 529000],
+    ['A4', 'A', 'available', 529000], ['A5', 'A', 'available', 529000], ['A6', 'A', 'available', 529000],
+    ['A7', 'A', 'available', 529000], ['A8', 'A', 'available', 529000], ['A9', 'A', 'available', 529000],
+    ['A10', 'A', 'available', 529000],
   ];
 
   // Obrysy domów na wizualizacji 1920×1080
@@ -463,9 +462,17 @@
       if (!valid && ok) { inp.focus(); ok = false; }
     });
     if (!ok) return;
-    const btn = $('button[type="submit"]', form);
-    btn.disabled = true; btn.firstChild.textContent = 'Wysyłanie… ';
-    setTimeout(() => { $('.form__ok', form).hidden = false; form.reset(); btn.disabled = false; btn.firstChild.textContent = 'Wyślij zapytanie '; }, 900);
+    const btn = $('button[type="submit"]', form), err = $('[data-form-err]', form);
+    btn.disabled = true; btn.firstChild.textContent = 'Wysyłanie… '; err.hidden = true;
+    // wysyłka do send.php (PHP na hostingu); odpowiedź: {"ok": true|false}
+    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      .then(r => r.json().catch(() => ({ ok: false })))
+      .then(res => {
+        if (!res.ok) throw new Error('send failed');
+        $('.form__ok', form).hidden = false; form.reset();
+      })
+      .catch(() => { err.hidden = false; })
+      .finally(() => { btn.disabled = false; btn.firstChild.textContent = 'Wyślij zapytanie '; });
   });
   form.addEventListener('input', e => (e.target.closest('.fl') || e.target.closest('.check'))?.classList.remove('is-invalid'));
   $('[data-again]', form).addEventListener('click', () => { $('.form__ok', form).hidden = true; });

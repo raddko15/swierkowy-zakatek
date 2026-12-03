@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/img/hero.png" fetchpriority="high">
+  <link rel="preload" as="image" href="assets/img/hero.webp" fetchpriority="high">
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
@@ -74,7 +74,7 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="top" aria-label="Sekcja główna">
-  <div class="hero__media"><img src="assets/img/hero.png" alt="Wizualizacja domów w zabudowie bliźniaczej o zmierzchu" fetchpriority="high"></div>
+  <div class="hero__media"><img src="assets/img/hero.webp" alt="Wizualizacja domów w zabudowie bliźniaczej o zmierzchu" fetchpriority="high"></div>
   <div class="hero__shade"></div>
   <div class="container hero__content"><div class="hero__card">
     <p class="badge-live reveal"><i></i>10 lokali mieszkalnych czeka na właścicieli</p>
@@ -149,7 +149,7 @@
     </div>
     <div class="bento">
       <figure class="tile tile--img tile--xl reveal">
-        <img class="is-house" src="assets/img/back.png" alt="Dom od strony ogrodu" loading="lazy">
+        <img class="is-house" src="assets/img/back.webp" alt="Dom od strony ogrodu" loading="lazy">
         <figcaption>Taras od południa<br>w każdym domu</figcaption>
       </figure>
       <div class="tile tile--accent reveal"><b data-count-to="10">10</b><span class="tile__unit">min</span><p>do Rynku w Tarnowie</p></div>
@@ -180,7 +180,8 @@
       <h2 class="h2 reveal">Wybierz swój dom</h2>
     </div>
     <div class="homes__aside reveal">
-      <p>Najedź na dom na wizualizacji lub na liście obok – podświetlimy go i pokażemy metraż i cenę. Kliknięcie otwiera kartę domu z rzutami.</p>
+      <p class="only-desktop">Najedź na dom na wizualizacji lub na liście obok – podświetlimy go i pokażemy metraż i cenę. Kliknięcie otwiera kartę domu z rzutami.</p>
+      <p class="only-mobile">Kliknij dom na wizualizacji lub na liście poniżej – otworzymy kartę domu z metrażem, ceną i rzutami.</p>
       <ul class="legend">
         <li><i class="dot dot--available"></i>Dostępny</li>
         <li><i class="dot dot--reserved"></i>Rezerwacja</li>
@@ -194,7 +195,7 @@
     <label class="map__toggle"><input type="checkbox" data-show-all><span class="switch" aria-hidden="true"></span>Pokaż statusy</label>
     <div class="map__scroll">
       <svg class="map__svg" viewBox="0 0 1920 1080" role="img" aria-label="Wizualizacja osiedla z zaznaczonymi domami">
-        <image data-src="assets/img/masterplan1.webp" data-src-sm="assets/img/masterplan1-sm.webp" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/>
+        <image data-src="assets/img/makieta1.webp" data-src-sm="assets/img/makieta1-sm.webp" width="1920" height="1080" preserveAspectRatio="xMidYMid slice"/>
         <g class="map__units" data-units></g>
       </svg>
     </div>

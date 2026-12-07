@@ -101,7 +101,7 @@ fieldset { border: 0; padding: 0; min-width: 0; }
 .header__phone { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-size: 15px; font-weight: 500; }
 .header__phone svg { width: 18px; height: 18px; }
 /* desktop: numer przy pozycjach menu, przycisk zostaje przy prawej krawędzi */
-@media (min-width: 1141px) { .header__actions { justify-content: space-between; } .header__phone { margin-left: 4px; } }
+@media (min-width: 1141px) { .header__actions .btn { order: 1; } .header__phone { order: 2; } .header__burger { order: 3; } .header__actions { gap: 14px; } } /* desktop: telefon za przyciskiem „Umów prezentację” */
 /* desktop (mysz): numer tylko do odczytu, bez klikania; na dotykowych zostaje „kliknij, by zadzwonić” */
 @media (hover: hover) and (pointer: fine) { .header__phone { pointer-events: none; cursor: default; } }
 .header__burger { display: none; width: 46px; height: 46px; border-radius: 50%; border: 1px solid currentColor; position: relative; }
@@ -155,11 +155,22 @@ body.menu-open .header { background: var(--forest); color: var(--bg); border-col
 .hero__card .badge-live { margin-bottom: 22px; }
 /* desktop: karta przy lewej krawędzi ekranu, na drzewach obok domu */
 @media (min-width: 861px) {
-  .hero__card { margin-left: calc(min(0px, (var(--container) - 100vw) / 3.4) - 20px); padding: 34px; }
   .hero__content { padding-bottom: clamp(70px, 11vh, 130px); } /* napisy trochę wyżej */
-  /* napisy bez tła: karta przezroczysta, czytelność daje cień tekstu i przyciemnienie od lewej */
-  .hero__card { background: none; border: 0; backdrop-filter: none; -webkit-backdrop-filter: none; text-shadow: 0 2px 18px rgba(10, 20, 15, .55); }
-  .hero__shade { background: linear-gradient(180deg, rgba(16, 28, 22, .55) 0, rgba(16, 28, 22, 0) 200px), linear-gradient(90deg, rgba(16, 28, 22, .5) 0, rgba(16, 28, 22, .25) 28%, rgba(16, 28, 22, 0) 45%); }
+  /* zdjęcie bez żadnego przyciemniania; tekst na ciemnej szklanej karcie przy lewej krawędzi ekranu. Dom zaczyna się ok. 25vw od lewej, więc karta (2vw + 22vw) go nie dotyka. */
+  .hero__shade { background: none; }
+  /* header dalej przezroczysty, ale logo, menu i telefon w ciemnych szklanych „pigułkach” */
+  .header.is-top { border-color: transparent; }
+  .header.is-top .logo, .header.is-top .header__nav, .header.is-top .header__phone, .header.is-top .header__burger { background: rgba(20, 34, 27, .55); border: 1px solid rgba(255, 255, 255, .16); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border-radius: 999px; }
+  .header.is-top .logo { padding: 7px 18px 7px 10px; justify-self: start; }
+  .header.is-top .header__nav { padding: 5px; }
+  .header.is-top .header__phone { padding: 11px 18px; }
+  /* logo i przyciski przy krawędziach ekranu (2vw, jak karta z tekstem) – „Umów prezentację” i telefon odsunięte w prawo od komina */
+  .header.is-top .header__inner { max-width: none; padding: 0 2vw; }
+  .hero__card { margin-left: calc(2vw - max(var(--gutter), (100vw - var(--container)) / 2 + var(--gutter))); width: 22vw; padding: clamp(20px, 1.7vw, 32px); background: rgba(20, 34, 27, .6); }
+  .hero h1 { font-size: clamp(28px, 2.45vw, 48px); }
+  .hero__card .hero__lead { max-width: none; font-size: clamp(14px, .9vw, 17px); margin: clamp(12px, 1vw, 20px) 0 clamp(16px, 1.3vw, 26px); }
+  .hero__card .badge-live { font-size: clamp(12px, .7vw, 14px); margin-bottom: clamp(12px, 1vw, 22px); }
+  .hero__card .btn { padding-left: clamp(14px, 1.1vw, 24px); padding-right: clamp(14px, 1.1vw, 24px); font-size: clamp(13px, .78vw, 15px); }
 }
 
 /* =========================================================

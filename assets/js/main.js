@@ -39,7 +39,7 @@
   $$('[data-free-count]').forEach(el => el.textContent = freeCount);
 
   const POSTS = [
-    { m: 'Wrzesień 2026', img: null, title: 'Budynki rosną w górę', text: 'Stropy nad parterem gotowe we wszystkich pięciu bliźniakach. Trwa murowanie ścian poddasza.' },
+    { m: 'Wrzesień 2026', img: null, title: 'Budynki rosną w górę', text: 'Stropy nad parterem gotowe we wszystkich pięciu bliźniakach. Trwa murowanie ścian piętra.' },
     { m: 'Sierpień 2026', img: null, title: 'Fundamenty zakończone', text: 'Ławy i ściany fundamentowe są gotowe, izolacje wykonane. Na placu stanął żuraw, który przyspieszy murowanie ścian.' },
     { m: 'Lipiec 2026', img: null, title: 'Roboty ziemne i przyłącza', text: 'Wylewamy ławy fundamentowe. Uruchomiliśmy przyłącza wody i prądu, a biuro sprzedaży przeniosło się na teren inwestycji.' },
     { m: 'Czerwiec 2026', img: null, title: 'Pierwsza łopata wbita', text: 'Oficjalny start budowy I etapu: geodezyjne wytyczenie budynków, ogrodzenie terenu i droga technologiczna.' },
@@ -271,7 +271,7 @@
   const setFloor = floor => {
     $$('[data-floor]', modal).forEach(b => { const on = b.dataset.floor === floor; b.classList.toggle('is-active', on); b.setAttribute('aria-selected', on); });
     planImg.src = `assets/img/plany/lokal-${SIDE[current.side]}-${floor}.webp`;
-    planImg.alt = `Rzut ${floor === 'parter' ? 'parteru' : 'poddasza'} – dom ${current.id}`;
+    planImg.alt = `Rzut ${floor === 'parter' ? 'parteru' : 'piętra'} – dom ${current.id}`;
   };
 
   function openModal(id) {
@@ -282,7 +282,7 @@
     $('[data-modal-type]').textContent = `Lokal ${SIDE[u.side]} · ${u.t.kind}`;
     $('[data-modal-spec]').innerHTML = [
       ['Pow. użytkowa', fmtArea(u.area)], ['Sypialnie', u.t.bedrooms], ['Parter', fmtArea(u.t.parter)],
-      ['Poddasze', fmtArea(u.t.pietro)], ['Łazienki', u.t.baths], ['Ogród', 'własny'],
+      ['Piętro', fmtArea(u.t.pietro)], ['Łazienki', u.t.baths], ['Ogród', 'własny'],
     ].map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
     $('[data-modal-price]').innerHTML = u.status === 'sold'
       ? 'Sprzedany<small>Sprawdź podobne dostępne domy na liście</small>'
@@ -304,9 +304,9 @@
     prefill(`Dzień dobry, interesuje mnie dom ${current.id} (lokal ${SIDE[current.side]}, ${fmtArea(current.area)}). Proszę o kontakt.`, current.id, 'Wybór domu');
   });
 
-  // podgląd rzutów: parter i poddasze obok siebie, z podpisami
+  // podgląd rzutów: parter i piętro obok siebie, z podpisami
   const lb = $('[data-lightbox]');
-  const FLOORS = [['parter', 'Parter', 'parteru'], ['pietro', 'Poddasze', 'poddasza']];
+  const FLOORS = [['parter', 'Parter', 'parteru'], ['pietro', 'Piętro', 'piętra']];
   const openPlans = (img, name, from) => {
     $('[data-lightbox-title]', lb).textContent = name;
     $('[data-lightbox-plans]', lb).innerHTML = FLOORS.map(([f, label, gen]) => `
@@ -344,7 +344,7 @@
       <div class="type__plan">
         <div class="seg seg--light" role="tablist" aria-label="Kondygnacja – ${p.name}">
           <button role="tab" class="is-active" aria-selected="true" data-tfloor="parter">Parter</button>
-          <button role="tab" aria-selected="false" data-tfloor="pietro">Poddasze</button>
+          <button role="tab" aria-selected="false" data-tfloor="pietro">Piętro</button>
         </div>
         <button class="type__zoom" aria-label="Powiększ rzut – ${p.name}">
           <img src="assets/img/plany/${p.img}-parter.webp" alt="Rzut parteru – ${p.name}" loading="lazy">
@@ -373,7 +373,7 @@
       zoom.classList.add('is-swapping');
       setTimeout(() => {
         img.src = `assets/img/plany/${planById[key].img}-${fb.dataset.tfloor}.webp`;
-        img.alt = `Rzut ${fb.dataset.tfloor === 'parter' ? 'parteru' : 'poddasza'} – ${planById[key].name}`;
+        img.alt = `Rzut ${fb.dataset.tfloor === 'parter' ? 'parteru' : 'piętra'} – ${planById[key].name}`;
         img.onload = () => zoom.classList.remove('is-swapping');
       }, 200);
     }

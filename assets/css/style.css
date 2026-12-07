@@ -184,7 +184,10 @@ body.menu-open .header { background: var(--forest); color: var(--bg); border-col
 .ticks svg { width: 24px; height: 24px; flex: none; padding: 4px; border-radius: 50%; background: var(--sage-2); color: var(--forest); }
 .intro__media { position: relative; padding: 0 0 20% 40px; }
 .intro__big { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; object-position: 50% 50%; border-radius: var(--radius-lg); }
-.intro__small { position: absolute; left: 0; bottom: 0; width: 50%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius); border: 8px solid var(--bg); box-shadow: var(--shadow); }
+.intro__small { position: absolute; left: 0; bottom: 0; width: 50%; height: auto; aspect-ratio: 16 / 9; /* małe zdjęcie (dom) jest 16:9 – pokazujemy całe, bez przycinania */ object-fit: cover; border-radius: var(--radius); border: 8px solid var(--bg); box-shadow: var(--shadow); }
+.intro__small.intro__small--plan { width: 52%; aspect-ratio: auto; left: auto; right: 0; } /* rzut parteru 3D – pionowy, cały, w prawym dolnym rogu */
+.intro__media.intro__media--plan { padding: 0 40px 50% 0; } /* zdjęcie salonu przy lewej, rzut wystaje w prawo i w dół – tylko lekko nachodzi */
+.intro__media--plan .seal { right: 28px; } /* pieczęć na rogu zdjęcia salonu (przesuniętego o 40px w lewo) */
 .seal { position: absolute; right: -12px; top: -12px; width: 80px; height: 80px; border-radius: 50%; background: var(--forest); display: grid; place-items: center; box-shadow: var(--shadow); }
 .seal > svg:first-child { position: absolute; inset: 0; width: 100%; height: 100%; animation: spin 22s linear infinite; }
 .seal text { font-size: 11.5px; letter-spacing: .18em; font-weight: 500; fill: var(--accent); }

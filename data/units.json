@@ -1,0 +1,15 @@
+{
+    "updated": null,
+    "units": {
+        "A1": { "status": "available", "price": 529000 },
+        "A2": { "status": "available", "price": 529000 },
+        "A3": { "status": "available", "price": 529000 },
+        "A4": { "status": "available", "price": 529000 },
+        "A5": { "status": "available", "price": 529000 },
+        "A6": { "status": "available", "price": 529000 },
+        "A7": { "status": "available", "price": 529000 },
+        "A8": { "status": "available", "price": 529000 },
+        "A9": { "status": "available", "price": 529000 },
+        "A10": { "status": "available", "price": 529000 }
+    }
+}

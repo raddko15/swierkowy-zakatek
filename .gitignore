@@ -1,0 +1,3 @@
+# panel statusów – hasło i licznik nieudanych logowań zostają tylko na serwerze
+private/config.php
+private/attempts.php

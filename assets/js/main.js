@@ -1,5 +1,5 @@
 /* Solskiego Park – v1.1 · vanilla JS, zero zależności */
-(() => {
+(async () => {
   'use strict';
 
   const $ = (s, c = document) => c.querySelector(s);
@@ -18,7 +18,12 @@
   const STATUS = { available: 'Dostępny', reserved: 'Rezerwacja', sold: 'Sprzedany' };
   const STATUS_ORDER = { available: 0, reserved: 1, sold: 2 };
 
-  // [id, typ, status, cena]
+  // aktualne statusy i ceny: data/units.json (edytuje go panel admin.php);
+  // gdy pliku nie da się pobrać, zostają wartości z RAW poniżej
+  const LIVE = await fetch('data/units.json', { cache: 'no-cache', signal: AbortSignal.timeout?.(4000) })
+    .then(r => r.ok ? r.json() : null).then(d => d?.units || {}).catch(() => ({}));
+
+  // [id, typ, status, cena] – wartości zapasowe
   const RAW = [
     ['A1', 'A', 'available', 529000], ['A2', 'A', 'available', 529000], ['A3', 'A', 'available', 529000],
     ['A4', 'A', 'available', 529000], ['A5', 'A', 'available', 529000], ['A6', 'A', 'available', 529000],
@@ -33,10 +38,23 @@
 
   // każdy bliźniak = 2 lokale: nieparzyste numery to lewa połówka, parzyste prawa (patrząc od ulicy)
   const SIDE = { L: 'lewy', R: 'prawy' };
-  const UNITS = RAW.map(([id, type, status, price]) => ({ id, type, status, price, t: TYPES[type], area: TYPES[type].area, poly: POLY[id], num: +id.slice(1), side: +id.slice(1) % 2 ? 'L' : 'R' }));
+  const UNITS = RAW.map(([id, type, status, price]) => {
+    const l = LIVE[id];
+    if (l && STATUS[l.status]) status = l.status;
+    if (l && l.price > 0) price = l.price;
+    if (status === 'sold') price = null; // sprzedany: bez ceny na stronie (lista sortuje je na koniec)
+    return { id, type, status, price, t: TYPES[type], area: TYPES[type].area, poly: POLY[id], num: +id.slice(1), side: +id.slice(1) % 2 ? 'L' : 'R' };
+  });
   const byId = id => UNITS.find(u => u.id === id);
   const freeCount = UNITS.filter(u => u.status === 'available').length;
   $$('[data-free-count]').forEach(el => el.textContent = freeCount);
+  // "X lokali mieszkalnych czeka na właścicieli" – z odmianą (1 / 2–4 / 5+, ale 12–14 jak 5+)
+  const few = n => n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14);
+  $$('[data-free-badge]').forEach(el => el.textContent =
+    freeCount === 0 ? 'Wszystkie lokale znalazły właścicieli'
+    : freeCount === 1 ? 'Ostatni wolny lokal czeka na właściciela'
+    : few(freeCount) ? `${freeCount} lokale mieszkalne czekają na właścicieli`
+    : `${freeCount} lokali mieszkalnych czeka na właścicieli`);
 
   const POSTS = [
     { m: 'Wrzesień 2026', img: null, title: 'Budynki rosną w górę', text: 'Stropy nad parterem gotowe we wszystkich pięciu bliźniakach. Trwa murowanie ścian piętra.' },

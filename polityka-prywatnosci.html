@@ -2,6 +2,8 @@
 <html lang="pl">
 <head>
   <meta charset="utf-8">
+  <!-- zgoda na statystyki – musi być przed GTM -->
+  <script src="assets/js/consent.js"></script>
   <!-- Google Tag Manager -->
   <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-NXQVVMLS"></script>
   <script>
@@ -39,7 +41,7 @@
 <main class="container legal">
   <p class="eyebrow">Ochrona danych</p>
   <h1>Polityka prywatności i cookies</h1>
-  <p class="legal__date">Obowiązuje od 30 listopada 2026 r.</p>
+  <p class="legal__date">Obowiązuje od 14 grudnia 2026 r.</p>
 
   <p class="legal__lead">Szanujemy Twoją prywatność. Poniżej w prosty sposób wyjaśniamy, jakie dane zbieramy na tej stronie, po co i jakie masz prawa.</p>
 
@@ -68,6 +70,7 @@
     <p>Nie sprzedajemy Twoich danych. Mogą mieć do nich dostęp wyłącznie firmy, które pomagają nam prowadzić stronę i obsługiwać zapytania – na podstawie umów i tylko w niezbędnym zakresie:</p>
     <ul>
       <li>LH.pl Sp. z o.o. – dostawca hostingu strony i poczty e-mail, przez którą otrzymujemy zapytania z formularza.</li>
+      <li>Google Ireland Limited – dostawca Google Tag Manager i Google Analytics (statystyki odwiedzin – tylko za Twoją zgodą, szczegóły w punkcie 5).</li>
     </ul>
     <p>Jeśli któryś z tych dostawców przetwarza dane poza Europejskim Obszarem Gospodarczym, odbywa się to na podstawie zabezpieczeń przewidzianych w RODO (np. standardowych klauzul umownych lub decyzji Komisji Europejskiej).</p>
   </section>
@@ -88,14 +91,26 @@
   </section>
 
   <section id="cookies">
-    <h2>5. Pliki cookies</h2>
-    <p><b>Nasza strona sama nie zapisuje plików cookies</b> ani nie korzysta z narzędzi analitycznych czy reklamowych. Nie śledzimy Twojej aktywności.</p>
-    <p>Na stronie działają jednak dwie usługi zewnętrzne, które łączą się z Twoją przeglądarką:</p>
+    <h2>5. Pliki cookies i statystyki odwiedzin</h2>
+    <p><b>Do działania strona nie potrzebuje plików cookies.</b> Nie korzystamy z narzędzi reklamowych. Twoją decyzję w sprawie statystyk zapamiętujemy w pamięci przeglądarki (localStorage), a nie w pliku cookie.</p>
+
+    <p><b>Statystyki odwiedzin (Google Analytics) – tylko za Twoją zgodą.</b> Jeśli w okienku na dole strony klikniesz „Akceptuję”, uruchamiamy Google Analytics 4 (przez Google Tag Manager), żeby wiedzieć, ile osób odwiedza stronę, skąd przychodzi i które jej części ogląda. Google zapisuje wtedy pliki cookies <code>_ga</code> i <code>_ga_*</code> (ważne do 2 lat) i otrzymuje m.in. adres IP, informacje o przeglądarce i urządzeniu oraz odwiedzone podstrony. My widzimy wyłącznie zbiorcze statystyki – nie wiemy, kim jesteś.</p>
+    <table class="legal__table">
+      <thead><tr><th>Cel</th><th>Podstawa prawna</th><th>Jak długo</th></tr></thead>
+      <tbody>
+        <tr><td>Statystyki odwiedzin strony</td><td>Twoja zgoda (art. 6 ust. 1 lit. a RODO)</td><td>Do wycofania zgody; dane w Google Analytics – maks. 14 miesięcy</td></tr>
+      </tbody>
+    </table>
+    <p>Jeśli klikniesz „Odrzucam” albo nie wybierzesz nic, Google Analytics nie zapisuje plików cookies. Zgodę możesz w każdej chwili zmienić lub wycofać w <a href="#" data-cookie-settings>ustawieniach cookies</a> (link jest też w stopce strony). Po wycofaniu zgody usuwamy pliki cookies Google Analytics z Twojej przeglądarki.</p>
+    <p>Dane mogą być przekazywane do Google LLC w USA – na podstawie decyzji Komisji Europejskiej w sprawie ram ochrony danych UE–USA (EU-U.S. Data Privacy Framework). Więcej w <a href="https://policies.google.com/privacy?hl=pl" target="_blank" rel="noopener">polityce prywatności Google</a>.</p>
+
+    <p>Na stronie działają też usługi zewnętrzne, które łączą się z Twoją przeglądarką niezależnie od zgody:</p>
     <ul>
+      <li><b>Google Tag Manager</b> – skrypt ładowany z serwerów Google przy każdej wizycie (Google otrzymuje przy tym adres IP Twojego urządzenia). Sam nie zapisuje plików cookies; uruchamia Google Analytics dopiero po Twojej zgodzie.</li>
       <li><b>Mapa OpenStreetMap</b> w sekcji „Okolica” – ładowana z serwerów OpenStreetMap Foundation, która może zapisywać własne pliki cookies. Zasady opisuje <a href="https://osmfoundation.org/wiki/Privacy_Policy" target="_blank" rel="noopener">polityka prywatności OpenStreetMap Foundation</a>.</li>
       <li><b>Czcionki Google Fonts</b> – pobierane z serwerów Google, które otrzymują przy tym adres IP Twojego urządzenia. Google Fonts nie zapisuje plików cookies. Więcej w <a href="https://policies.google.com/privacy?hl=pl" target="_blank" rel="noopener">polityce prywatności Google</a>.</li>
     </ul>
-    <p>Pliki cookies możesz w każdej chwili usunąć lub zablokować w ustawieniach swojej przeglądarki. Strona będzie działać poprawnie, choć mapa może się nie wyświetlić.</p>
+    <p>Pliki cookies możesz też w każdej chwili usunąć lub zablokować w ustawieniach swojej przeglądarki. Strona będzie działać poprawnie, choć mapa może się nie wyświetlić.</p>
   </section>
 
   <section>
@@ -105,7 +120,7 @@
 </main>
 
 <footer class="legal__foot">
-  <div class="container">© 2026 Muto House Sp. z o.o. · <a href="index.html">Solskiego Park</a></div>
+  <div class="container">© 2026 Muto House Sp. z o.o. · <a href="index.html">Solskiego Park</a> · <a href="#" data-cookie-settings>Ustawienia cookies</a></div>
 </footer>
 
 </body>

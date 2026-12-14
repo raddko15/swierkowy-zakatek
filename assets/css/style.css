@@ -670,6 +670,23 @@ body.is-locked { overflow: hidden; }
 }
 
 /* =========================================================
+   BANER ZGODY NA STATYSTYKI (assets/js/consent.js)
+   ========================================================= */
+.cookie { position: fixed; right: 20px; bottom: 20px; z-index: 250; width: min(440px, calc(100% - 40px)); padding: 22px 22px 20px; border-radius: var(--radius);
+  background: var(--forest); color: var(--bg); box-shadow: 0 24px 60px -18px rgba(10, 20, 15, .6); border: 1px solid rgba(255, 255, 255, .08);
+  opacity: 0; transform: translateY(16px); transition: opacity .35s var(--ease), transform .35s var(--ease); }
+.cookie.is-shown { opacity: 1; transform: none; }
+.cookie__text { font-size: 14.5px; line-height: 1.5; color: rgba(244, 239, 230, .82); }
+.cookie__text b { display: block; font-size: 17px; font-weight: 500; color: var(--bg); margin-bottom: 6px; }
+.cookie__text a { color: var(--accent); }
+.cookie__btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 18px; }
+.cookie__btns .btn { width: 100%; }
+.footer [data-cookie-settings] { cursor: pointer; }
+@media (max-width: 860px) {
+  .cookie { left: 12px; right: 12px; bottom: 12px; width: auto; padding: 18px; }
+}
+
+/* =========================================================
    POLITYKA PRYWATNOŚCI (polityka-prywatnosci.html)
    ========================================================= */
 .legal-page { padding-bottom: 0; }

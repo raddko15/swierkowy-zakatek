@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /admin.php
+Disallow: /private/
+
+Sitemap: https://mutohouse.pl/sitemap.xml

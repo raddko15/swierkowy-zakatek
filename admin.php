@@ -333,9 +333,9 @@ $fmtDate = function (?string $iso): string {
         <?php foreach ($data['units'] as $id => $u):
           $status = $posted[$id]['status'] ?? $u['status'];
           $price = isset($posted[$id]) ? $posted[$id]['price'] : $fmtPrice($u['price'] ?? null);
-          $num = (int)preg_replace('/\D+/', '', (string)$id); ?>
+          $left = str_ends_with((string)$id, 'A'); ?>
           <li class="unit">
-            <div><b>Dom <?= h($id) ?></b><span>lokal <?= $num % 2 ? 'lewy' : 'prawy' ?></span></div>
+            <div><b>Dom <?= h($id) ?></b><span>lokal <?= $left ? 'lewy' : 'prawy' ?></span></div>
             <select name="status[<?= h($id) ?>]" aria-label="Status – dom <?= h($id) ?>">
               <?php foreach (STATUSES as $val => $label): ?>
                 <option value="<?= h($val) ?>"<?= $val === $status ? ' selected' : '' ?>><?= h($label) ?></option>

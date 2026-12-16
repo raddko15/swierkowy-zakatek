@@ -25,25 +25,25 @@
 
   // [id, typ, status, cena] – wartości zapasowe
   const RAW = [
-    ['A1', 'A', 'available', 529000], ['A2', 'A', 'available', 529000], ['A3', 'A', 'available', 529000],
-    ['A4', 'A', 'available', 529000], ['A5', 'A', 'available', 529000], ['A6', 'A', 'available', 529000],
-    ['A7', 'A', 'available', 529000], ['A8', 'A', 'available', 529000], ['A9', 'A', 'available', 529000],
-    ['A10', 'A', 'available', 529000],
+    ['1A', 'A', 'available', 529000], ['1B', 'A', 'available', 529000], ['2A', 'A', 'available', 529000],
+    ['2B', 'A', 'available', 529000], ['3A', 'A', 'available', 529000], ['3B', 'A', 'available', 529000],
+    ['4A', 'A', 'available', 529000], ['4B', 'A', 'available', 529000], ['5A', 'A', 'available', 529000],
+    ['5B', 'A', 'available', 529000],
   ];
 
   // Obrysy domów na wizualizacji 1920×1080
-  // makieta: 5 bliźniaków, każdy podzielony w połowie (filar między drzwiami) na 2 domy; A1 = najbliżej, A10 = najdalej
-  // (lewy bok A9 omija fragment zasłonięty przez dom A7/A8)
-  const POLY = {"A1":[[152,471],[464,357],[660,367],[660,766],[373,792],[179,719],[179,483]],"A2":[[660,367],[663,368],[914,474],[909,484],[894,486],[894,754],[660,766]],"A3":[[914,474],[1070,418],[1190,428],[1258,453],[1258,705],[1112,725],[894,656],[894,486],[909,484]],"A4":[[1258,453],[1386,501],[1383,506],[1372,508],[1372,691],[1258,705]],"A5":[[1345,486],[1442,458],[1498,462],[1576,493],[1576,659],[1503,666],[1371,641],[1372,508],[1383,506],[1386,501]],"A6":[[1576,493],[1647,522],[1640,528],[1640,650],[1576,659]],"A7":[[1582,495],[1647,481],[1677,483],[1752,514],[1752,642],[1688,647],[1643,626],[1643,529],[1640,528],[1647,522]],"A8":[[1752,514],[1796,533],[1789,538],[1789,635],[1752,642]],"A9":[[1738,508],[1785,493],[1807,493],[1878,524],[1878,630],[1830,634],[1793,622],[1793,538],[1789,538],[1796,533],[1752,514]],"A10":[[1878,524],[1908,537],[1904,540],[1904,622],[1878,630]]};
+  // makieta: 5 bliźniaków, każdy podzielony w połowie (filar między drzwiami) na 2 domy; 1A = najbliżej, 5B = najdalej
+  // (lewy bok 5A omija fragment zasłonięty przez dom 4A/4B)
+  const POLY = {"1A":[[152,471],[464,357],[660,367],[660,766],[373,792],[179,719],[179,483]],"1B":[[660,367],[663,368],[914,474],[909,484],[894,486],[894,754],[660,766]],"2A":[[914,474],[1070,418],[1190,428],[1258,453],[1258,705],[1112,725],[894,656],[894,486],[909,484]],"2B":[[1258,453],[1386,501],[1383,506],[1372,508],[1372,691],[1258,705]],"3A":[[1345,486],[1442,458],[1498,462],[1576,493],[1576,659],[1503,666],[1371,641],[1372,508],[1383,506],[1386,501]],"3B":[[1576,493],[1647,522],[1640,528],[1640,650],[1576,659]],"4A":[[1582,495],[1647,481],[1677,483],[1752,514],[1752,642],[1688,647],[1643,626],[1643,529],[1640,528],[1647,522]],"4B":[[1752,514],[1796,533],[1789,538],[1789,635],[1752,642]],"5A":[[1738,508],[1785,493],[1807,493],[1878,524],[1878,630],[1830,634],[1793,622],[1793,538],[1789,538],[1796,533],[1752,514]],"5B":[[1878,524],[1908,537],[1904,540],[1904,622],[1878,630]]};
 
-  // każdy bliźniak = 2 lokale: nieparzyste numery to lewa połówka, parzyste prawa (patrząc od ulicy)
+  // każdy bliźniak = 2 lokale: numer to bliźniak, A = lewa połówka, B = prawa (patrząc od ulicy)
   const SIDE = { L: 'lewy', R: 'prawy' };
-  const UNITS = RAW.map(([id, type, status, price]) => {
+  const UNITS = RAW.map(([id, type, status, price], i) => {
     const l = LIVE[id];
     if (l && STATUS[l.status]) status = l.status;
     if (l && l.price > 0) price = l.price;
     if (status === 'sold') price = null; // sprzedany: bez ceny na stronie (lista sortuje je na koniec)
-    return { id, type, status, price, t: TYPES[type], area: TYPES[type].area, poly: POLY[id], num: +id.slice(1), side: +id.slice(1) % 2 ? 'L' : 'R' };
+    return { id, type, status, price, t: TYPES[type], area: TYPES[type].area, poly: POLY[id], num: i + 1, side: id.endsWith('A') ? 'L' : 'R' };
   });
   const byId = id => UNITS.find(u => u.id === id);
   const freeCount = UNITS.filter(u => u.status === 'available').length;
@@ -151,7 +151,7 @@
   }, { rootMargin: '800px 0px' }).observe(mapEl);
 
   const mapScroll = $('.map__scroll');
-  // na wąskim ekranie start od lewej, tak żeby pierwszy dom (A1/A2) był od razu widoczny (domy zaczynają się ok. 7% szerokości makiety)
+  // na wąskim ekranie start od lewej, tak żeby pierwszy dom (1A/1B) był od razu widoczny (domy zaczynają się ok. 7% szerokości makiety)
   requestAnimationFrame(() => { mapScroll.scrollLeft = Math.min(mapScroll.scrollWidth - mapScroll.clientWidth, mapScroll.scrollWidth * .05); });
 
   const hot = (id, on) => { unitEls[id]?.classList.toggle('is-hot', on); rowEls[id]?.classList.toggle('is-hot', on); };
